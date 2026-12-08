@@ -1,5 +1,5 @@
 // Delightpk Seller - Service Worker
-const CACHE_NAME = 'delightpk-seller-v2';
+const CACHE_NAME = 'delightpk-seller-v3';
 const OFFLINE_URL = '/offline.html';
 
 const PRECACHE_URLS = [
@@ -7,7 +7,8 @@ const PRECACHE_URLS = [
   '/index.html',
   '/manifest.json',
   '/offline.html',
-  '/icon-192.png'
+  '/icon-192.png',
+  '/notifications.js'
 ];
 
 // Install
@@ -56,30 +57,34 @@ self.addEventListener('fetch', event => {
   );
 });
 
-// Push Notifications
+// Push Notifications (server se aata hai jab naya order place ho)
 self.addEventListener('push', event => {
-  const data = event.data ? event.data.json() : {};
+  let data = {};
+  try { data = event.data ? event.data.json() : {}; } catch (e) { data = { body: event.data && event.data.text() }; }
   const title = data.title || 'Delightpk Seller';
   const options = {
     body: data.body || 'Aapka naya order aa gaya!',
     icon: '/icon-192.png',
     badge: '/icon-192.png',
-    vibrate: [200, 100, 200],
-    data: { url: data.url || '/' },
-    actions: [
-      { action: 'view', title: '📦 Order Dekho' },
-      { action: 'dismiss', title: 'Baad mein' }
-    ]
+    tag: data.tag || 'delightpk',      // same order do baar na dikhe
+    renotify: true,
+    vibrate: [200, 100, 200, 100, 300],
+    requireInteraction: true,          // seller dekhe bina gayab na ho
+    data: { url: data.url || '/sellerOrders.html' }
   };
   event.waitUntil(self.registration.showNotification(title, options));
 });
 
-// Notification Click
+// Notification par tap: app khulay ya pehle se khuli ho to usi ko aage lao
 self.addEventListener('notificationclick', event => {
   event.notification.close();
-  if (event.action === 'view') {
-    clients.openWindow('/orders.html');
-  } else {
-    clients.openWindow(event.notification.data.url || '/');
-  }
+  const target = new URL(event.notification.data.url || '/sellerOrders.html', self.location.origin).href;
+  event.waitUntil(
+    clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
+      for (const c of list) {
+        if ('focus' in c) { c.navigate(target); return c.focus(); }
+      }
+      return clients.openWindow(target);
+    })
+  );
 });
