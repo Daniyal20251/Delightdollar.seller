@@ -34,8 +34,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     const storeData = await storeRes.json();
 
     if (storeData.success && storeData.seller) {
-      sellerNameEl.textContent = storeData.seller.name || "DELIGHT.PK";
-      sellerLogoEl.src = storeData.seller.logo || "lo.png";
+      sellerNameEl.textContent = storeData.seller.name || "Delight";
+      sellerLogoEl.src = storeData.seller.logo || "Delight icons/D-mark-clean.png";
     }
 
     // Fetch products

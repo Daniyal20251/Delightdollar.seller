@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Home - Delight</title>
+<meta name="theme-color" content="#ffffff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Delight">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/png" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="/delight.js"></script>
+<link rel="stylesheet" href="/delight.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{padding:0 0 96px;max-width:560px;margin:0 auto;min-height:100vh}
+.top{display:flex;align-items:center;gap:12px;padding:max(18px,env(safe-area-inset-top)) 18px 14px;background:#fff;border-bottom:1px solid var(--d-line)}
+.top img{width:44px;height:44px;border-radius:12px;object-fit:cover;background:var(--d-tint)}
+.top .hi{font-size:12.5px;color:var(--d-sub);font-weight:600}
+.top .nm{font-size:18px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.plan{margin-left:auto;font-size:11.5px;font-weight:700;padding:6px 11px;border-radius:999px;background:var(--d-canvas);color:var(--d-sub);border:1px solid var(--d-line);text-decoration:none}
+.plan.pro{background:#14171f;color:#ffd36b;border-color:#14171f}
+main{padding:16px 16px 0;display:grid;gap:18px}
+.hero{background:#14171f;color:#fff;border-radius:20px;padding:20px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;border:26px solid #ff6a13;opacity:.9}
+.hero small{font-size:12.5px;color:#aab1bf;font-weight:600}
+.hero .amt{font-size:34px;font-weight:800;letter-spacing:-.03em;margin:4px 0 2px}
+.hero .sub{font-size:12.5px;color:#aab1bf;position:relative;z-index:1}
+.hero .sub b{color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:#fff;border:1px solid var(--d-line);border-radius:16px;padding:14px;box-shadow:var(--d-shadow);text-decoration:none;color:inherit;display:block}
+.stat .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:14px;margin-bottom:10px}
+.stat .v{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.stat .l{font-size:12px;color:var(--d-sub);font-weight:600;margin-top:2px}
+.ic.o{background:var(--d-tint);color:var(--d-orange)}.ic.b{background:#e9f0ff;color:var(--d-info)}.ic.g{background:#e6f6ee;color:var(--d-ok)}.ic.y{background:#fff6dc;color:#c58a00}
+h3.sec{font-size:15px;font-weight:800;letter-spacing:-.01em;display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+h3.sec a{font-size:12.5px;font-weight:700;color:var(--d-orange);text-decoration:none}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.act{background:#fff;border:1px solid var(--d-line);border-radius:14px;padding:12px 4px;text-align:center;text-decoration:none;color:var(--d-ink);font-size:11.5px;font-weight:700;position:relative;cursor:pointer}
+.act i{display:block;font-size:18px;color:var(--d-orange);margin-bottom:6px}
+.act .dot{position:absolute;top:6px;right:10px;background:var(--d-orange);color:#fff;border-radius:99px;font-size:10px;min-width:17px;height:17px;display:none;place-items:center;padding:0 4px}
+.list{background:#fff;border:1px solid var(--d-line);border-radius:16px;overflow:hidden;box-shadow:var(--d-shadow)}
+.row{display:flex;gap:12px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--d-line);text-decoration:none;color:inherit}
+.row:last-child{border-bottom:0}
+.row img{width:46px;height:46px;border-radius:10px;object-fit:cover;background:var(--d-canvas);flex-shrink:0}
+.row .t{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .s{font-size:12px;color:var(--d-sub);margin-top:2px}
+.row .m{margin-left:auto;text-align:right;flex-shrink:0}
+.row .p{font-size:13px;font-weight:800}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:99px;margin-top:3px;background:var(--d-tint);color:var(--d-orange-d)}
+.tag.Shipped{background:#e9f0ff;color:var(--d-info)}.tag.Delivered,.tag.Completed{background:#e6f6ee;color:var(--d-ok)}.tag.Cancelled{background:#fdeced;color:var(--d-bad)}
+.empty{padding:26px 16px;text-align:center;color:var(--d-sub);font-size:13px}
+.empty i{display:block;font-size:26px;color:#cfd4dc;margin-bottom:8px}
+.sk{background:linear-gradient(90deg,#eceef2,#f6f7f9,#eceef2);background-size:200% 100%;animation:sk 1.2s infinite;border-radius:8px;color:transparent!important}
+@keyframes sk{to{background-position:-200% 0}}
+#splash{position:fixed;inset:0;background:#fff;z-index:9999;display:grid;place-items:center;transition:opacity .35s ease}
+#splash img{width:170px;height:170px;object-fit:contain}
+#splash.hide{opacity:0;pointer-events:none}
+.toast-c{position:fixed;top:14px;left:14px;right:14px;z-index:99;display:flex;justify-content:center}
+</style>
+</head>
+<body>
+<div id="splash"><img src="Delight icons/Logo.png" alt="Delight"></div>
+<div class="top">
+  <img id="logo" src="Delight icons/D-mark-clean.png" alt="Delight" onerror="this.onerror=null;this.src='Delight icons/D-mark-clean.png'">
+  <div><div class="hi" id="hello">Welcome back</div><div class="nm" id="store">Your store</div></div>
+  <a class="plan" id="plan" href="subscription.html">Free plan</a>
+</div>
+
+<main>
+  <section class="hero">
+    <small>Revenue, last 30 days</small>
+    <div class="amt sk" id="rev">Rs. 0000</div>
+    <div class="sub"><b id="ord30">0</b> orders · <b id="sold30">0</b> items sold</div>
+  </section>
+
+  <section class="grid">
+    <a class="stat" href="sellerOrders.html"><div class="ic o"><i class="fas fa-hourglass-half"></i></div><div class="v" id="pending">0</div><div class="l">Pending orders</div></a>
+    <a class="stat" href="sellerOrders.html"><div class="ic b"><i class="fas fa-calendar-day"></i></div><div class="v" id="today">0</div><div class="l">Orders today</div></a>
+    <a class="stat" href="myStore.html"><div class="ic g"><i class="fas fa-box-open"></i></div><div class="v" id="prods">0</div><div class="l">Products listed</div></a>
+    <a class="stat" href="sellerChat.html"><div class="ic y"><i class="fas fa-comment-dots"></i></div><div class="v" id="unread">0</div><div class="l">Unread messages</div></a>
+  </section>
+
+  <section>
+    <h3 class="sec">Quick actions</h3>
+    <div class="actions">
+      <a class="act" href="Seller Panel.html"><i class="fas fa-plus"></i>Add product</a>
+      <a class="act" href="sellerOrders.html"><i class="fas fa-receipt"></i>Orders</a>
+      <a class="act" id="goAnalytics"><i class="fas fa-chart-line"></i>Analytics</a>
+      <a class="act" href="sellerChat.html"><i class="fas fa-comments"></i>Chat<span class="dot" id="dot"></span></a>
+    </div>
+  </section>
+
+  <section>
+    <h3 class="sec">Latest orders <a href="sellerOrders.html">See all</a></h3>
+    <div class="list" id="orders"><div class="empty"><i class="fas fa-spinner fa-spin"></i>Loading orders...</div></div>
+  </section>
+</main>
+
+<div class="bar">
+  <a href="dashboard.html" class="active"><i class="fas fa-house"></i>Home</a>
+  <a href="sellerOrders.html" id="nav-orders"><i class="fas fa-box"></i>Orders<span class="nav-badge" id="orderBadge" style="display:none;">0</span></a>
+  <a href="myStore.html"><i class="fas fa-store"></i>Store</a>
+  <a href="sellerChat.html" id="nav-chat"><i class="fas fa-comments"></i>Chat<span class="nav-badge" id="chatBadge" style="display:none;">0</span></a>
+  <a href="index.html"><i class="fas fa-user"></i>Account</a>
+</div>
+
+<script>
+const API = "https://delight-lilac.vercel.app";
+let seller = null;
+try { seller = JSON.parse(localStorage.getItem("seller")); } catch (e) {}
+if (!seller || !seller.phone) location.replace("login.html");
+const $ = id => document.getElementById(id);
+const money = n => n >= 100000 ? "Rs. " + (n / 100000).toFixed(1) + "L" : "Rs. " + Math.round(n).toLocaleString("en-PK");
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let isPremium = false;
+
+const h = new Date().getHours();
+$("hello").textContent = h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
+$("store").textContent = (seller && (seller.storeName || seller.name)) || "Your store";
+
+const price = o => parseFloat((o.product && o.product.price) || o.total || o.price || o.amount) || 0;
+const when = o => new Date(o.createdAt || o.date || o.timestamp || Date.now());
+const get = (p) => fetch(API + p).then(r => r.ok ? r.json() : Promise.reject()).catch(() => null);
+
+async function load() {
+  const [orders, prods, plan, unread, settings] = await Promise.all([
+    get("/seller-orders/" + seller.phone), get("/products/" + seller.phone),
+    get("/plan-status/" + seller.phone), get("/chat/unread/" + seller.phone), get("/settings?phone=" + seller.phone)
+  ]);
+  const list = Array.isArray(orders) ? orders : [];
+  const active = list.filter(o => o.status !== "Cancelled");
+  const since = Date.now() - 30 * 864e5, todayStr = new Date().toDateString();
+  const m = active.filter(o => when(o).getTime() >= since);
+  $("rev").classList.remove("sk"); $("rev").textContent = money(m.reduce((s, o) => s + price(o), 0));
+  $("ord30").textContent = m.length;
+  $("sold30").textContent = m.reduce((s, o) => s + (o.product ? (parseInt(o.product.qty || o.product.quantity) || 1) : 1), 0);
+  const pend = list.filter(o => o.status === "Pending").length;
+  $("pending").textContent = pend; $("today").textContent = list.filter(o => when(o).toDateString() === todayStr).length;
+  if (pend > 0) { const b = $("orderBadge"); b.textContent = pend > 99 ? "99+" : pend; b.style.display = "flex"; }
+  const plist = Array.isArray(prods) ? prods : (prods && prods.products) || [];
+  $("prods").textContent = plist.length;
+  const u = (unread && unread.unreadCount) || 0; $("unread").textContent = u;
+  if (u > 0) { [$("chatBadge"), $("dot")].forEach(b => { b.textContent = u > 99 ? "99+" : u; b.style.display = "grid"; }); $("chatBadge").style.display = "flex"; }
+  if (plan && plan.success) {
+    isPremium = (plan.plan === "premium" || plan.plan === "yearly") && !plan.isExpired;
+    $("plan").textContent = isPremium ? "Premium" : "Free plan"; $("plan").classList.toggle("pro", isPremium);
+  }
+  const st = settings && (settings.settings || settings);
+  if (st && st.storeName) $("store").textContent = st.storeName;
+  if (st && (st.logo || st.profileImage)) $("logo").src = st.logo || st.profileImage;
+
+  const recent = list.slice().sort((a, b) => when(b) - when(a)).slice(0, 5);
+  $("orders").innerHTML = recent.length ? recent.map(o => {
+    const p = o.product || {}, img = p.image || (p.images && p.images[0]) || "Delight icons/not-found.png";
+    return `<a class="row" href="sellerOrders.html"><img src="${esc(img)}" alt="" onerror="this.src='Delight icons/not-found.png'">
+      <div style="min-width:0"><div class="t">${esc(p.title || "Order")}</div><div class="s">${esc(o.buyerName || "Customer")} · ${when(o).toLocaleDateString("en-PK", { day: "numeric", month: "short" })}</div></div>
+      <div class="m"><div class="p">${price(o) ? money(price(o)) : "Advance paid"}</div><span class="tag ${esc(o.status)}">${esc(o.status || "Pending")}</span></div></a>`;
+  }).join("") : '<div class="empty"><i class="fas fa-inbox"></i>No orders yet. Share your store link to get your first one.</div>';
+  if (!orders) { $("rev").classList.remove("sk"); $("rev").textContent = "--"; $("orders").innerHTML = '<div class="empty"><i class="fas fa-wifi"></i>Could not load your data. Check your connection.</div>'; }
+}
+$("goAnalytics").addEventListener("click", () => { if (isPremium) location.href = "Analytics.html"; else location.href = "subscription.html"; });
+const t0 = Date.now();
+load().finally(() => setTimeout(() => $("splash").classList.add("hide"), Math.max(0, 700 - (Date.now() - t0))));
+if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
+</script>
+<script src="/notifications.js"></script>
+</body>
+</html>

@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- ===== PRIMARY SEO ===== -->
-    <title>Delightpk Seller Portal - Sell Online in Pakistan | Register & Manage Your Store</title>
+    <title>Delight Seller - Account</title>
     <meta name="description" content="Join Delightpk Seller Portal — sell your products online across Pakistan. Manage your store, track orders, upload products and grow your business. Register as a seller today!">
-    <meta name="keywords" content="sell online Pakistan, seller portal Pakistan, delightpk seller, online selling Pakistan, ecommerce seller Pakistan, apna store banao Pakistan, products sell karo Pakistan, seller account Pakistan, online business Pakistan, sell products Pakistan, delightpk seller registration">
+    <meta name="keywords" content="sell online Pakistan, seller portal Pakistan, delightpk seller, online selling Pakistan, ecommerce seller Pakistan, seller account Pakistan, online business Pakistan, sell products Pakistan, delightpk seller registration">
     <meta name="author" content="Delightpk">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
     <meta name="googlebot" content="index, follow">
@@ -23,10 +23,10 @@
     <!-- ===== FAVICON & ICONS ===== -->
     <link rel="icon" type="image/png" href="https://delightpk.shop/Delightpk.png">
     <link rel="shortcut icon" href="https://delightpk.shop/Delightpk.png">
-    <link rel="apple-touch-icon" href="/icon-192.png">
-    <link rel="apple-touch-icon" sizes="152x152" href="/icon-192.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/icon-192.png">
-    <link rel="apple-touch-icon" sizes="167x167" href="/icon-192.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="167x167" href="/apple-touch-icon.png">
 
     <!-- ===== OPEN GRAPH ===== -->
     <meta property="og:type" content="website">
@@ -100,18 +100,20 @@
     <link rel="stylesheet" href="./SellerProfile.css">
 
     <!-- ===== PWA ===== -->
-    <meta name="theme-color" content="#ff6b00">
-    <meta name="application-name" content="Delightpk Seller">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="application-name" content="Delight Seller">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="Delight Seller">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Delight">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <link rel="manifest" href="/manifest.json">
 
     <!-- No-Cache for Seller Pages -->
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
+<script src="/delight.js"></script>
+<link rel="stylesheet" href="/delight.css">
 </head>
 
 <body>
@@ -447,14 +449,11 @@
 </div>
 
 <div class="bar">
-   <a href="index.html" class="active"><i class="fas fa-user"></i> Profile</a>
-   <a href="myStore.html" onclick="goToMyStore()">
-    <i class="fas fa-store"></i>Store</a>
-   <a href="sellerOrders.html" onclick="goToOrders()" id="nav-orders"><i class="fas fa-box"></i> My Orders
-    <span class="nav-badge" id="orderBadge" style="display:none;">0</span></a>
-   <a href="sellerChat.html" id="nav-chat"><i class="fas fa-comments"></i> Chat
-    <span class="nav-badge" id="chatBadge" style="display:none;">0</span></a>
-   <a href="Analytics.html" id="nav-analytics" onclick="return checkAnalyticsAccess(event)"><i class="fas fa-chart-line"></i> Analytics</a>
+  <a href="dashboard.html"><i class="fas fa-house"></i>Home</a>
+  <a href="sellerOrders.html" id="nav-orders"><i class="fas fa-box"></i>Orders<span class="nav-badge" id="orderBadge" style="display:none;">0</span></a>
+  <a href="myStore.html"><i class="fas fa-store"></i>Store</a>
+  <a href="sellerChat.html" id="nav-chat"><i class="fas fa-comments"></i>Chat<span class="nav-badge" id="chatBadge" style="display:none;">0</span></a>
+  <a href="index.html" class="active"><i class="fas fa-user"></i>Account</a>
 </div>
   <script src="index.js"></script>
 

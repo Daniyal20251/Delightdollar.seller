@@ -1,0 +1,42 @@
+/* Delight Seller - login & sign up */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;background:#fff}
+body{font-family:'Plus Jakarta Sans','Inter',system-ui,-apple-system,'Segoe UI',sans-serif;color:#14171f;display:flex;flex-direction:column;align-items:center;
+  padding:max(28px,env(safe-area-inset-top)) 22px max(28px,env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
+.logo{order:1;margin:8px 0 4px}
+.logo img{width:132px;height:132px;object-fit:contain;display:block}
+.delight{order:2;text-align:center;margin-bottom:22px}
+.delight h2{font-size:15px;font-weight:600;color:#566070;margin:0}
+.delight h2:nth-of-type(2){display:none}
+.delight h1{font-size:26px;font-weight:800;letter-spacing:-.02em;margin-top:2px}
+.login{order:3;width:100%;max-width:400px}
+.login h3{display:none}
+.login form{display:flex;flex-direction:column;gap:14px}
+.login br{display:none}
+.login input[type=number],.login input[type=text],.login input[type=password],.login input[type=email]{width:100%;height:54px;padding:0 16px;font:inherit;font-size:15px;color:#14171f;
+  background:#f5f6f8;border:1.5px solid #e6e8ec;border-radius:14px;outline:none;transition:border-color .15s,box-shadow .15s,background .15s;appearance:textfield;-moz-appearance:textfield}
+.login input::placeholder{color:#a3abb8}
+.login input:focus{background:#fff;border-color:#ff6a13;box-shadow:0 0 0 4px rgba(255,106,19,.12)}
+.password-wrapper{position:relative;width:100%}
+.password-wrapper input{padding-right:50px!important}
+.toggle-password{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:42px;height:42px;display:grid;place-items:center;color:#8a93a3;cursor:pointer;border-radius:10px}
+.toggle-password:hover{color:#ff6a13}
+.toggle-password svg{width:20px;height:20px}
+.login input[type=submit]{width:100%;height:54px;margin-top:6px;font:inherit;font-size:16px;font-weight:700;color:#fff;background:#ff6a13;border:0;border-radius:14px;cursor:pointer;
+  box-shadow:0 8px 20px rgba(255,106,19,.28);transition:background .15s,transform .1s}
+.login input[type=submit]:hover{background:#e5560a}
+.login input[type=submit]:active{transform:scale(.985)}
+.login input[type=submit]:disabled{opacity:.6;cursor:not-allowed}
+.login p{margin-top:22px!important;font-size:14px!important;color:#566070}
+.login p a{color:#ff6a13!important;font-weight:700!important}
+.toast-container{position:fixed;top:max(14px,env(safe-area-inset-top));left:14px;right:14px;z-index:9999;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.toast{pointer-events:auto;display:flex;align-items:center;gap:10px;max-width:420px;width:100%;padding:13px 14px;background:#14171f;color:#fff;border-radius:14px;font-size:14px;font-weight:500;
+  box-shadow:0 12px 32px rgba(20,23,31,.25);animation:toastIn .3s ease forwards}
+.toast span:not(.toast-close){flex:1}
+.toast-icon{width:20px;height:20px;flex-shrink:0}
+.toast.success .toast-icon{color:#34d399}.toast.error .toast-icon{color:#ff7a7f}.toast.warning .toast-icon{color:#ffc857}.toast.info .toast-icon{color:#7fb0ff}
+.toast.hiding{animation:toastOut .25s ease forwards}
+.toast-close{cursor:pointer;opacity:.6;font-size:20px;line-height:1;padding:0 2px}
+@keyframes toastIn{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateY(-12px)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important}}

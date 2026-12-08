@@ -1,0 +1,134 @@
+/* =========================================================
+   DELIGHT SELLER - shared design system (loaded last on every page)
+   Light, calm surfaces. Brand orange only where it matters.
+   ========================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root, :root[data-theme] {
+  --d-orange:#ff6a13; --d-orange-d:#e5560a; --d-sun:#ffb800; --d-tint:#fff3ea; --d-tint-2:#ffe6d3;
+  --d-ink:#14171f; --d-sub:#566070; --d-mute:#8a93a3; --d-line:#e6e8ec; --d-canvas:#f5f6f8; --d-surface:#fff;
+  --d-ok:#12a15b; --d-bad:#e5484d; --d-info:#2f6fed;
+  --d-shadow:0 1px 2px rgba(20,23,31,.04), 0 6px 20px rgba(20,23,31,.06);
+  --d-r:16px; --d-r-sm:12px;
+
+  /* ---- map every page's tokens to the system ---- */
+  --accent:var(--d-orange); --accent-soft:var(--d-orange-d); --accent-glow:rgba(255,106,19,.18); --accent-subtle:var(--d-tint);
+  --accent2:var(--d-orange); --accent-light:var(--d-sun); --accent-orange:var(--d-orange); --accent-orange-light:#ff8a45; --accent-orange-dark:var(--d-orange-d);
+  --accent-gradient:var(--d-orange); --primary:var(--d-orange); --primary-dark:var(--d-orange-d); --primary-light:#ff8a45;
+  --bg:var(--d-canvas); --bg-body:var(--d-canvas); --st-bg:var(--d-canvas); --bg-card:var(--d-surface); --card:var(--d-surface); --st-card:var(--d-surface);
+  --card-hover:#f0f2f5; --bg-glass:#f7f8fa; --bg-input:#f5f6f8; --bg-input-focus:var(--d-tint); --bg-filter:var(--d-surface); --bg-product-box:#f8f9fb;
+  --bg-address:#f8f9fb; --bg-payment:#f0faf4; --bg-desc:#f8f9fb; --bg-info:var(--d-tint); --bg-modal:var(--d-surface); --bg-file-input:#f8f9fb;
+  --text:var(--d-ink); --text-primary:var(--d-ink); --text-secondary:var(--d-sub); --text-2:var(--d-sub); --text-muted:var(--d-mute); --text-heading:var(--d-ink);
+  --txt-1:var(--d-ink); --txt-2:var(--d-sub); --txt-3:var(--d-mute); --st-text:var(--d-ink); --st-sub:var(--d-sub);
+  --border:var(--d-line); --border-color:var(--d-line); --st-border:var(--d-line); --border-accent:rgba(255,106,19,.35);
+  --shadow:var(--d-shadow); --shadow-card:var(--d-shadow); --st-shadow:var(--d-shadow); --shadow-btn:0 6px 16px rgba(255,106,19,.28); --shadow-header:none;
+  --radius-card:var(--d-r); --radius:var(--d-r); --radius-sm:var(--d-r-sm); --radius-btn:var(--d-r-sm);
+  --bar-bg:#fff; --bar-border:var(--d-line); --bar-text:var(--d-mute); --bottom-bar-bg:#fff; --bottom-bar-border:var(--d-line); --bottom-bar-text:var(--d-mute);
+  --header-from:#fff; --header-to:#fff; --avatar-from:var(--d-orange); --avatar-to:var(--d-orange-d);
+  --st-header-grad:#fff; --st-section-color:var(--d-orange); --st-active-border:var(--d-orange);
+  --unread-bg:var(--d-tint); --unread-border:var(--d-tint-2); --search-bg:#f1f3f6; --search-text:var(--d-ink);
+  --skeleton-base:#eceef2; --skeleton-shine:#f6f7f9; --skeleton-bg:#eceef2; --skeleton-shimmer:#f6f7f9;
+  --input-bg:#f5f6f8; --input-border:var(--d-line); --input-area-border:var(--d-line); --product-bar-bg:#fff; --product-bar-border:var(--d-line);
+  --bubble-buyer-bg:#fff; --bubble-buyer-border:var(--d-line); --bubble-seller-bg:var(--d-tint); --bubble-seller-border:var(--d-tint-2);
+  --attach-menu-bg:#fff; --typing-bg:var(--d-canvas); --welcome-text:var(--d-mute); --time-color:var(--d-mute); --buyer-time:var(--d-mute);
+  --system-bg:var(--d-tint); --system-border:var(--d-tint-2); --empty-icon:#cfd4dc; --empty-text:var(--d-mute);
+  color-scheme: light;
+}
+
+html { -webkit-tap-highlight-color: transparent; }
+html, body { background: var(--d-canvas) !important; color: var(--d-ink); }
+body { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; -webkit-font-smoothing: antialiased; letter-spacing: -.005em; }
+body::before { background: none !important; }
+button, input, select, textarea { font-family: inherit; }
+.theme-switch-wrapper, .theme-switch, #themeSwitch, #themeToggle, .theme-toggle, .dark-toggle { display: none !important; }
+
+/* ---- Forms ---- */
+input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=submit]), select, textarea {
+  background: var(--d-surface) !important; color: var(--d-ink) !important; border: 1.5px solid var(--d-line) !important;
+  border-radius: var(--d-r-sm) !important; box-shadow: none !important; transition: border-color .15s, box-shadow .15s;
+}
+input::placeholder, textarea::placeholder { color: #a3abb8 !important; }
+input:focus, select:focus, textarea:focus { outline: none !important; border-color: var(--d-orange) !important; box-shadow: 0 0 0 4px rgba(255,106,19,.12) !important; }
+label { color: var(--d-sub); font-weight: 600; letter-spacing: 0 !important; text-transform: none !important; }
+
+/* ---- Buttons ---- */
+.btn-primary, .btn-kyc-submit, .btn-upload-first, .btn-retry, .btn-success, button[type=submit], input[type=submit] {
+  background: var(--d-orange) !important; color: #fff !important; border: 0 !important; border-radius: var(--d-r-sm) !important;
+  font-weight: 700 !important; box-shadow: 0 6px 16px rgba(255,106,19,.25) !important; letter-spacing: 0 !important; text-shadow: none !important;
+}
+.btn-primary:hover, button[type=submit]:hover, input[type=submit]:hover { background: var(--d-orange-d) !important; }
+.btn-secondary { background: var(--d-tint) !important; color: var(--d-orange-d) !important; border: 1.5px solid var(--d-tint-2) !important; border-radius: var(--d-r-sm) !important; font-weight: 700 !important; box-shadow: none !important; }
+.btn-danger { background: #fff !important; color: var(--d-bad) !important; border: 1.5px solid #f6d0d2 !important; border-radius: var(--d-r-sm) !important; font-weight: 700 !important; }
+.btn-premium { background: #14171f !important; color: #ffd36b !important; border: 0 !important; border-radius: var(--d-r-sm) !important; font-weight: 700 !important; box-shadow: none !important; }
+
+/* ---- Cards / surfaces ---- */
+.container, .card, .settings-section, .payment-card, .order-card, .stat-card, .chart-card, .store-link-box, .theme-card, .plan-card,
+.product-card, .item-card, .upload-card, .ad-slot, .info-card { background: var(--d-surface) !important; border: 1px solid var(--d-line) !important; box-shadow: var(--d-shadow) !important; border-radius: var(--d-r) !important; color: var(--d-ink); }
+.container { backdrop-filter: none !important; }
+
+/* ---- Top headers (previously orange gradients) ---- */
+.header, .page-header, .chat-header, .header-bar, .top-header {
+  background: #fff !important; color: var(--d-ink) !important; border: 0 !important; border-bottom: 1px solid var(--d-line) !important;
+  border-radius: 0 !important; box-shadow: none !important;
+}
+.header::before, .header::after, .page-header::before, .page-header::after { display: none !important; }
+.header h1, .header h2, .header p, .header .crown, .header-title, .header-subtitle, .page-header *, .chat-header * { color: var(--d-ink) !important; text-shadow: none !important; }
+.header p, .header-subtitle { color: var(--d-sub) !important; }
+.back-btn { background: var(--d-canvas) !important; border: 1px solid var(--d-line) !important; border-radius: 12px !important; box-shadow: none !important; color: var(--d-ink) !important; }
+.back-btn i { color: var(--d-ink) !important; }
+.back-btn img { filter: brightness(0.25); }
+
+/* ---- Bottom navigation ---- */
+.bar { background: rgba(255,255,255,.96) !important; backdrop-filter: blur(14px); border-top: 1px solid var(--d-line) !important; box-shadow: 0 -6px 24px rgba(20,23,31,.05) !important; padding-bottom: env(safe-area-inset-bottom, 0); }
+.bar a { color: var(--d-mute) !important; font-weight: 600; font-size: 10.5px; }
+.bar a:hover { color: var(--d-orange) !important; }
+.bar a.active { color: var(--d-orange) !important; }
+.bar a.active::before, .bar a.active::after { background: var(--d-orange) !important; }
+.nav-badge { background: var(--d-orange) !important; color: #fff !important; border: 2px solid #fff; }
+
+/* ---- Chips, tabs, filters ---- */
+.filter-bar button, .chip, .tab { background: #fff !important; color: var(--d-sub) !important; border: 1px solid var(--d-line) !important; border-radius: 999px !important; font-weight: 600; box-shadow: none !important; }
+.filter-bar button.active, .chip.active, .tab.active { background: var(--d-ink) !important; color: #fff !important; border-color: var(--d-ink) !important; }
+
+/* ---- Toasts, modals ---- */
+.toast { background: var(--d-ink) !important; color: #fff !important; border-radius: 14px !important; border: 0 !important; box-shadow: 0 12px 32px rgba(20,23,31,.25) !important; }
+.toast * { color: inherit; }
+
+/* ---- Loader ---- */
+#loaderOverlay { background: #fff !important; }
+.loader-ring { border-color: var(--d-tint-2) !important; border-top-color: var(--d-orange) !important; }
+.loader-text { color: var(--d-sub) !important; }
+
+/* ---- Alerts ---- */
+#premiumExpiryAlert.state-warning { background: var(--d-tint) !important; color: #9a3d06 !important; border: 1px solid var(--d-tint-2); }
+
+/* ---- Utility: install banner ---- */
+.dpk-n { border: 1px solid var(--d-line); }
+.dpk-n .go { background: var(--d-orange) !important; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+/* ---- plain <header> bars (add product, orders, store) ---- */
+body > header, header.page-top {
+  background: #fff !important; color: var(--d-ink) !important; border-bottom: 1px solid var(--d-line) !important; border-radius: 0 !important; box-shadow: none !important;
+}
+body > header h1, body > header h2, body > header h3, body > header h4, body > header .header-title, body > header span { color: var(--d-ink) !important; font-weight: 800 !important; letter-spacing: -.01em; text-shadow: none !important; }
+body > header .back-btn { position: static; }
+.search-btn, .invoice-btn { background: var(--d-orange) !important; color: #fff !important; border: 0 !important; border-radius: 12px !important; font-weight: 700 !important; box-shadow: none !important; }
+.upgrade-banner { background: var(--d-tint) !important; border: 1px solid var(--d-tint-2) !important; color: var(--d-ink) !important; border-radius: var(--d-r) !important; }
+.upgrade-banner button, .upgrade-btn { background: var(--d-orange) !important; color: #fff !important; border: 0 !important; }
+
+/* ---- order status buttons ---- */
+.status-btns button { background:#fff !important; border:1.5px solid var(--d-line) !important; border-radius:12px !important; box-shadow:none !important; font-weight:700 !important; opacity:1 !important; transform:none !important; }
+.status-btns button:hover { background:var(--d-canvas) !important; }
+.status-btns button.selected { background:var(--d-ink) !important; color:#fff !important; border-color:var(--d-ink) !important; }
+.status-btns button[class*="pending" i], .status-btns .pending { color:var(--d-orange-d) !important; }
+.status-btns button[class*="ship" i] { color:var(--d-info) !important; }
+.status-btns button[class*="deliver" i] { color:var(--d-ok) !important; }
+.status-btns button[class*="cancel" i] { color:var(--d-bad) !important; }
+.status-btns button.selected[class] { color:#fff !important; }
+.address-box { border-left-color: var(--d-orange) !important; }
+.address-box strong { color: var(--d-ink) !important; }
+.payment-box { border-color: #cfeedd !important; }
+.settings-section-title, .settings-section-title span, .settings-section-header { color: var(--d-ink) !important; opacity: 1 !important; font-weight: 700; }
+.settings-section-title i { color: var(--d-orange) !important; }

@@ -4,14 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="itemedit.css">
-<meta name="theme-color" content="#ff6b00">
+<meta name="theme-color" content="#ffffff">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="DPK Seller">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Delight">
 <link rel="manifest" href="/manifest.json">
-<link rel="apple-touch-icon" href="/icon-192.png">
-<title>Edit Product — Delightpk</title>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Edit Product - Delight</title>
+<script src="/delight.js"></script>
+<link rel="stylesheet" href="/delight.css">
 </head>
 <body>
 
@@ -204,7 +206,7 @@ const sellerPhone = seller.phone;
 
 // ══ LOAD PRODUCT ══
 const editItem = JSON.parse(localStorage.getItem("editItem") || "{}");
-if(!editItem.id){ alert("No product selected"); location.href="seller-products.html"; }
+if(!editItem.id){ alert("No product selected"); location.href="myStore.html"; }
 
 // Fill form
 document.getElementById("title").value = editItem.title || "";
