@@ -3,18 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#ff6b00">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Delight">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DPK Seller">
 <link rel="manifest" href="/manifest.json">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>Choose Plan - Delight</title>
+<link rel="apple-touch-icon" href="/icon-192.png">
+<title>Choose Plan - Delightpk</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="subscription.css">
-<script src="/delight.js"></script>
-<link rel="stylesheet" href="/delight.css">
 </head>
 <body>
 
@@ -219,10 +217,10 @@
 
 <script>
 // ═══════════════════════════════════════════════════════════
-// 🎯 SET THE PERCENTAGE HERE ONLY - EVERYTHING ELSE IS CALCULATED AUTOMATICALLY
+// 🎯 SIRF YAHAN PERCENTAGE LIKHO — BAQUI SAB AUTO CALCULATE
 // ═══════════════════════════════════════════════════════════
 const DISCOUNT_PERCENT = 40; 
-const DISCOUNT_PERCENTYear = 40;// <-- 🔥 Enter any percentage here
+const DISCOUNT_PERCENTYear = 40;// <-- 🔥 Yahan 30% ya koi bhi % likho
 // ═══════════════════════════════════════════════════════════
 
 // Base prices (without discount)
@@ -276,7 +274,7 @@ function closePaymentModal() {
 }
 
 function selectFree() {
-  showToast("✅ Free Plan Active", "Welcome to Delight! You can upgrade anytime.", "fa-store");
+  showToast("✅ Free Plan Active", "Welcome to Delight.pk! You can upgrade anytime.", "fa-store");
   setTimeout(() => window.location.href = "index.html", 1500);
 }
 

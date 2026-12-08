@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#ff6b00">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Delight">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DPK Seller">
 <link rel="manifest" href="/manifest.json">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>Create Your Store - Delight</title>
+<link rel="apple-touch-icon" href="/icon-192.png">
+<title>Create Your Store - Delightpk</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
@@ -149,8 +149,6 @@ button:disabled{
   margin-bottom:15px;
 }
 </style>
-<script src="/delight.js"></script>
-<link rel="stylesheet" href="/delight.css">
 </head>
 
 <body>
@@ -209,7 +207,7 @@ async function loadSettings(){
       plusSign.style.display = "none";
     }
 
-    // ❌ Keep the input empty - no auto-fill
+    // ❌ INPUT KO BILKUL EMPTY RAKHNA - KOIBHI AUTO-FILL NAHI
     storeInput.value = "";
     
   }catch(err){
@@ -278,12 +276,12 @@ async function createStore(){
       
       // 🔥 Redirect fix
       setTimeout(() => {
-        window.location.href = "dashboard.html";
+        window.location.href = "index.html";
       }, 500);
       
     }else{
       alert("⚠️ " + (data.message || "Something went wrong"));
-      // Hide loading on error
+      // Loading hatana agar error aaye
       saveBtn.classList.remove("button--loading");
       saveBtn.disabled = false;
     }
@@ -291,7 +289,7 @@ async function createStore(){
   }catch(err){
     alert("⚠️ Server not reachable!");
     console.error(err);
-    // Hide loading on error
+    // Loading hatana agar error aaye
     saveBtn.classList.remove("button--loading");
     saveBtn.disabled = false;
   }

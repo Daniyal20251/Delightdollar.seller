@@ -1,16 +1,10 @@
-// Delight Seller - Service Worker
-const CACHE_NAME = 'delight-seller-v4';
+// Delightpk Seller - Service Worker
+const CACHE_NAME = 'delightpk-seller-v3';
 const OFFLINE_URL = '/offline.html';
 
 const PRECACHE_URLS = [
   '/',
   '/index.html',
-  '/dashboard.html',
-  '/delight.css',
-  '/delight.js',
-  '/auth.css',
-  '/login.html',
-  '/Delight icons/Logo.png',
   '/manifest.json',
   '/offline.html',
   '/icon-192.png',
@@ -43,7 +37,7 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
 
-  // Do not cache API calls
+  // API calls cache mat karo
   if (event.request.url.includes('/api/') || event.request.url.includes('firebase')) return;
 
   event.respondWith(
@@ -63,25 +57,25 @@ self.addEventListener('fetch', event => {
   );
 });
 
-// Push Notifications (sent by the server when a new order is placed)
+// Push Notifications (server se aata hai jab naya order place ho)
 self.addEventListener('push', event => {
   let data = {};
   try { data = event.data ? event.data.json() : {}; } catch (e) { data = { body: event.data && event.data.text() }; }
-  const title = data.title || 'Delight Seller';
+  const title = data.title || 'Delightpk Seller';
   const options = {
-    body: data.body || 'You have a new order!',
+    body: data.body || 'Aapka naya order aa gaya!',
     icon: '/icon-192.png',
     badge: '/icon-192.png',
-    tag: data.tag || 'delightpk',      // avoid duplicate notifications for the same order
+    tag: data.tag || 'delightpk',      // same order do baar na dikhe
     renotify: true,
     vibrate: [200, 100, 200, 100, 300],
-    requireInteraction: true,          // stays until the seller sees it
+    requireInteraction: true,          // seller dekhe bina gayab na ho
     data: { url: data.url || '/sellerOrders.html' }
   };
   event.waitUntil(self.registration.showNotification(title, options));
 });
 
-// On notification tap: open the app, or focus it if it is already open
+// Notification par tap: app khulay ya pehle se khuli ho to usi ko aage lao
 self.addEventListener('notificationclick', event => {
   event.notification.close();
   const target = new URL(event.notification.data.url || '/sellerOrders.html', self.location.origin).href;

@@ -1,5 +1,5 @@
-/* Delight Seller - Order Notifications (Push + Email)
-   Add <script src="/notifications.js"></script> to any page. */
+/* Delightpk Seller - Order Notifications (Push + Email)
+   Kisi bhi page mein <script src="/notifications.js"></script> lagayen. */
 (function () {
   const API_BASE = "https://delight-lilac.vercel.app";
   const token = () => localStorage.getItem("token");
@@ -22,16 +22,16 @@
   }
 
   async function enable() {
-    if (!supported) throw new Error("This browser does not support notifications. Use Chrome or install the app.");
-    if (!token()) throw new Error("Please log in first.");
+    if (!supported) throw new Error("Is browser mein notifications support nahi. Chrome use karein ya app install karein.");
+    if (!token()) throw new Error("Pehle login karein.");
     const perm = await Notification.requestPermission();
-    if (perm !== "granted") throw new Error("Notifications are blocked. Please allow them in your browser or phone settings.");
+    if (perm !== "granted") throw new Error("Notification permission block hai. Browser/phone settings mein allow karein.");
 
     const reg = await navigator.serviceWorker.register("/sw.js");
     await navigator.serviceWorker.ready;
 
     const k = await fetch(API_BASE + "/push/public-key").then((r) => r.json());
-    if (!k.success) throw new Error("Notifications are not configured on the server yet.");
+    if (!k.success) throw new Error("Server par notifications abhi configure nahi hain.");
 
     let sub = await reg.pushManager.getSubscription();
     if (!sub) {
@@ -56,7 +56,7 @@
     localStorage.removeItem("pushEnabled");
   }
 
-  // ---- Small UI card ----
+  // ---- Chota UI card (settings jaisa) ----
   function injectStyles() {
     if (document.getElementById("dpk-notif-css")) return;
     const s = document.createElement("style");
@@ -68,7 +68,7 @@
     .dpk-n h4{margin:0 0 4px;font-size:15px}.dpk-n p{margin:0 0 12px;font-size:12.5px;opacity:.75;line-height:1.5}
     .dpk-n input{width:100%;padding:10px 12px;border:1px solid #ddd;border-radius:10px;font-size:14px;margin-bottom:10px;background:transparent;color:inherit}
     .dpk-n .row{display:flex;gap:8px}.dpk-n button{flex:1;border:0;border-radius:10px;padding:11px;font-weight:600;font-size:14px;cursor:pointer}
-    .dpk-n .go{background:#ff6a13;color:#fff}.dpk-n .no{background:rgba(128,128,128,.15);color:inherit}
+    .dpk-n .go{background:#ff6b00;color:#fff}.dpk-n .no{background:rgba(128,128,128,.15);color:inherit}
     .dpk-n .msg{margin-top:8px;font-size:12px;min-height:14px}
     `;
     document.head.appendChild(s);
@@ -83,10 +83,10 @@
     const box = document.createElement("div");
     box.className = "dpk-n";
     box.innerHTML = `
-      <h4>🔔 Get alerts for new orders</h4>
-      <p>You will get a notification on your phone as soon as an order arrives, even when the app is closed.</p>
-      <input type="email" id="dpkEmail" placeholder="Email (optional) - receive order emails too" value="${s.email || ""}">
-      <div class="row"><button class="no" id="dpkNo">Later</button><button class="go" id="dpkGo">Turn On Alerts</button></div>
+      <h4>🔔 Naye order ka alert payen</h4>
+      <p>Order aate hi aapke phone ki notification bar mein alert aayega, app band ho tab bhi.</p>
+      <input type="email" id="dpkEmail" placeholder="Email (optional) - order ki email bhi milegi" value="${s.email || ""}">
+      <div class="row"><button class="no" id="dpkNo">Baad mein</button><button class="go" id="dpkGo">Alerts Chalu Karein</button></div>
       <div class="msg" id="dpkMsg"></div>`;
     document.body.appendChild(box);
     const msg = (t, ok) => { const m = box.querySelector("#dpkMsg"); m.textContent = t; m.style.color = ok ? "#16a34a" : "#dc2626"; };
@@ -102,17 +102,17 @@
           const cur = seller() || {}; cur.email = email; localStorage.setItem("seller", JSON.stringify(cur));
         }
         await api("/push/test", { method: "POST" });
-        msg("✅ All set! A test notification has been sent.", true);
+        msg("✅ Ho gaya! Test notification bhej di hai.", true);
         setTimeout(() => box.remove(), 2200);
       } catch (e) {
-        msg(e.message, false); btn.disabled = false; btn.textContent = "Try Again";
+        msg(e.message, false); btn.disabled = false; btn.textContent = "Dobara Try Karein";
       }
     };
   }
 
   window.DPKNotify = { enable, disable, showPrompt, supported };
 
-  // On page load: refresh the subscription silently if already allowed, otherwise show the prompt
+  // Page load par: pehle se allowed ho to chupke se subscription refresh karo, warna prompt dikhao
   window.addEventListener("load", () => {
     if (!supported || !token()) return;
     if (Notification.permission === "granted" && localStorage.getItem("pushEnabled")) {

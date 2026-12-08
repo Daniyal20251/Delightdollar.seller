@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#ff6b00">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Delight">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DPK Seller">
 <link rel="manifest" href="/manifest.json">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>Seller Ads - Delight</title>
+<link rel="apple-touch-icon" href="/icon-192.png">
+<title>Delight.pk - Seller Ads</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
 :root {
@@ -531,8 +531,6 @@ h2 {
   to { transform: translateY(0) scale(1); opacity: 1; }
 }
 </style>
-<script src="/delight.js"></script>
-<link rel="stylesheet" href="/delight.css">
 </head>
 <body>
 
@@ -638,7 +636,7 @@ async function checkPlanAccess() {
     sellerName = data.name || seller.name || "My Store";
     AD_NAMES = generateAdNames(sellerName);
     document.getElementById('adsTitle').innerHTML = `📰 ${sellerName} - Manage Ads`;
-    document.title = `${sellerName} - Ads | Delight`;
+    document.title = `${sellerName} - Ads | Delight.pk`;
   } catch(err) {
     console.error("Failed to fetch seller name:", err);
     sellerName = seller.name || "My Store";
@@ -865,11 +863,11 @@ async function saveAd() {
   const rawLink = document.getElementById("adLinkInput").value;
   const link = normalizeLink(rawLink);
   if (link === null) {
-    showToast("❌ Invalid link", "Enter the full address, e.g. https://example.com", true);
+    showToast("❌ Invalid link", "Poora address likhein, jaise https://example.com", true);
     return;
   }
 
-  // An image is required for a new slot; optional when editing
+  // Naye slot ke liye image zaroori hai, edit mein optional
   if (!existing && !selectedFile) {
     showToast("Please select an image", "", true);
     return;
@@ -887,7 +885,7 @@ async function saveAd() {
   try {
     let res;
     if (existing) {
-      // Update the existing ad (no duplicate is created)
+      // Maujooda ad update (duplicate nahi banta)
       res = await fetch(`${apiBase}/admin/update-ad/${existing.id}`, { method: "PUT", body: formData });
     } else {
       formData.append("title", AD_NAMES[currentSlotIndex]);

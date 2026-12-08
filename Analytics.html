@@ -6,16 +6,14 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="Analytics.css">
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#ff6b00">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Delight">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DPK Seller">
 <link rel="manifest" href="/manifest.json">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>Premium Analytics - Delight</title>
-<script src="/delight.js"></script>
-<link rel="stylesheet" href="/delight.css">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<title>Premium Analytics - Delight.pk</title>
 </head>
 <body>
 
@@ -161,11 +159,13 @@
 </div>
 
 <div class="bar">
-  <a href="dashboard.html" class="active"><i class="fas fa-house"></i>Home</a>
-  <a href="sellerOrders.html" id="nav-orders"><i class="fas fa-box"></i>Orders<span class="nav-badge" id="orderBadge" style="display:none;">0</span></a>
+  <a href="index.html"><i class="fas fa-user"></i>Profile</a>
   <a href="myStore.html"><i class="fas fa-store"></i>Store</a>
-  <a href="sellerChat.html" id="nav-chat"><i class="fas fa-comments"></i>Chat<span class="nav-badge" id="chatBadge" style="display:none;">0</span></a>
-  <a href="index.html"><i class="fas fa-user"></i>Account</a>
+  <a href="sellerOrders.html"><i class="fas fa-box"></i>Orders</a>
+  <a href="sellerChat.html"><i class="fas fa-comments"></i>Chat
+    <span class="nav-badge" id="chatBadge" style="display:none;"></span>
+  </a>
+  <a href="Analytics.html" class="active"><i class="fas fa-chart-line"></i>Analytics</a>
 </div>
 
 <script>
@@ -176,7 +176,7 @@ if(!seller) window.location.href = "login.html";
 let salesChart, statusChart, hourlyChart;
 let allOrders = [];
 let currentPeriod = '7d';
-let allProducts = []; // All products of this seller
+let allProducts = []; // Seller ke sab products
 
 function showToast(title, message, icon="fa-bell") {
   const container = document.getElementById("toastContainer");
