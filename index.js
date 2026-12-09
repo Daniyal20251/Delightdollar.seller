@@ -991,10 +991,24 @@ async function checkUnreadChats() {
   try {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 8000);
-    const res = await fetch(`${API_BASE}/chat/unread/${seller.phone}`, { signal: controller.signal });
+    // Count exactly like the Messages page: from the thread list, skipping conversations the seller deleted.
+    const res = await fetch(`${API_BASE}/seller/chat/${seller.phone}`, { signal: controller.signal });
     clearTimeout(timeout);
     const data = await res.json();
-    if (data && data.success) updateChatBadge(data.unreadCount || 0);
+    if (!data || !Array.isArray(data.threads)) return;
+    let hidden = {};
+    try { hidden = JSON.parse(localStorage.getItem("hiddenThreads_" + seller.phone) || "{}"); } catch (e) {}
+    const mine = String(seller.phone || "").replace(/\D/g, "");
+    const unread = data.threads.reduce((sum, t) => {
+      const sp = String(t.sellerPhone || t.seller || t.seller_phone || "").replace(/\D/g, "");
+      if (sp && sp !== mine) return sum;
+      const id = String(t.threadId || t._id || t.id || t.thread_id || "");
+      const at = hidden[id];
+      const last = new Date((t.lastMessage && t.lastMessage.createdAt) || 0).getTime();
+      if (at && last <= at) return sum;                       // deleted conversation
+      return sum + (t.unreadCount || t.unread || t.unread_count || 0);
+    }, 0);
+    updateChatBadge(unread);
   } catch (err) { console.error("Chat check failed:", err.message); }
 }
 

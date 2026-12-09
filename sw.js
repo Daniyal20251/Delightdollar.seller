@@ -1,5 +1,5 @@
 // Delightpk Seller - Service Worker
-const CACHE_NAME = 'delightpk-seller-v3';
+const CACHE_NAME = 'delightpk-seller-v4';
 const OFFLINE_URL = '/offline.html';
 
 const PRECACHE_URLS = [

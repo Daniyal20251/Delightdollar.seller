@@ -87,6 +87,7 @@
         return sum + (t.unreadCount || 0);
       }, 0);
       setNum("statChats", unread); setBadge("tileChatBadge", unread);
+      if (typeof updateChatBadge === "function") updateChatBadge(unread);   // keep bottom-nav badge identical
     }).catch(function () {});
   }
 
@@ -106,6 +107,64 @@
   if (typeof _save === "function") {
     window.updateProfile = async function () { var r = await _save.apply(this, arguments); renderHero(); return r; };
   }
+
+  /* ---------- email + push notifications (settings) ---------- */
+  function setMsg(text, ok) {
+    var m = $("notifMsg"); if (!m) return;
+    m.textContent = text || ""; m.className = "notif-msg" + (text ? (ok ? " ok" : " err") : "");
+  }
+  function pushIsOn() {
+    return "Notification" in window && Notification.permission === "granted" && !!localStorage.getItem("pushEnabled");
+  }
+  function renderPush() {
+    var t = $("pushToggle"), txt = $("pushStatusText"); if (!t || !txt) return;
+    var N = window.DPKNotify;
+    if (!N || !N.supported) {
+      t.checked = false; t.disabled = true;
+      txt.textContent = "Not supported in this browser. Use Chrome or install the app.";
+      return;
+    }
+    if ("Notification" in window && Notification.permission === "denied") {
+      t.checked = false; t.disabled = true;
+      txt.textContent = "Blocked. Allow notifications in your phone or browser settings.";
+      return;
+    }
+    t.disabled = false; t.checked = pushIsOn();
+    txt.textContent = t.checked ? "On - you get an alert as soon as an order arrives" : "Off - turn on to get instant order alerts";
+  }
+  function initNotifications() {
+    var t = $("pushToggle"), email = $("notifEmail"), save = $("notifEmailSave");
+    if (!t || !email || !save) return;
+    var s = getSellerSafe(); if (s && s.email) email.value = s.email;
+    renderPush();
+    t.addEventListener("change", function () {
+      var want = t.checked; t.disabled = true; setMsg("", true);
+      (want ? window.DPKNotify.enable() : window.DPKNotify.disable()).then(function () {
+        if (want) localStorage.removeItem("pushDismissed");
+        setMsg(want ? "Order alerts turned on." : "Order alerts turned off.", true);
+      }).catch(function (e) {
+        setMsg(e && e.message ? e.message : "Could not change alerts.", false);
+      }).then(function () { renderPush(); });
+    });
+    save.addEventListener("click", function () {
+      var v = email.value.trim();
+      if (!v || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { setMsg("Please enter a valid email address.", false); return; }
+      var token = localStorage.getItem("token");
+      if (!token) { setMsg("Please log in again.", false); return; }
+      save.disabled = true; setMsg("", true);
+      fetch(API_BASE + "/seller/notification-email", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
+        body: JSON.stringify({ email: v })
+      }).then(function (r) { return r.json(); }).then(function (r) {
+        if (!r || !r.success) throw new Error((r && r.message) || "Could not save email.");
+        var cur = getSellerSafe() || {}; cur.email = v; localStorage.setItem("seller", JSON.stringify(cur));
+        setMsg("Email saved. Order emails will go to " + v, true);
+      }).catch(function (e) { setMsg(e.message || "Could not save email.", false); })
+        .then(function () { save.disabled = false; });
+    });
+  }
+  initNotifications();
   document.addEventListener("visibilitychange", function () { if (!document.hidden) loadStats(); });
   route();
 })();

@@ -4,8 +4,8 @@
   "description": "Delight Seller - manage your store, products and orders",
   "start_url": "/?source=pwa",
   "display": "standalone",
-  "background_color": "#ff6b00",
-  "theme_color": "#ff6b00",
+  "background_color": "#0e1116",
+  "theme_color": "#0e1116",
   "orientation": "portrait",
   "lang": "en",
   "icons": [

@@ -104,7 +104,7 @@
 <link rel="stylesheet" href="./Dashboard.css">
 
     <!-- ===== PWA ===== -->
-    <meta name="theme-color" content="#ff6b00">
+    <meta name="theme-color" content="#0e1116">
     <meta name="application-name" content="Delight Seller">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -421,18 +421,33 @@
 
   
 
-    <div class="section-head"><h3>Promotion and insights</h3></div>
-    <!-- Ads Section -->
-  <div id="adsSection">
-    <div class="ads-locked-overlay" id="adsLockedOverlay" onclick="goToSubscription()">
-      <i class="fas fa-lock"></i>
-      <p>Ads Management Locked</p>
-      <span class="upgrade-text">Upgrade to Premium to unlock 7 Ad slots</span>
+    <div class="section-head"><h3>Email and notifications</h3></div>
+    <div class="panel notif-panel" id="notifPanel">
+      <div class="notif-row">
+        <span class="notif-ic"><i class="fas fa-bell"></i></span>
+        <div class="notif-body">
+          <div class="notif-title">Order alerts on this phone</div>
+          <div class="notif-sub" id="pushStatusText">Checking...</div>
+        </div>
+        <label class="switch" aria-label="Order alerts on this phone">
+          <input type="checkbox" id="pushToggle">
+          <span class="switch-track"></span>
+        </label>
+      </div>
+
+      <div class="notif-divider"></div>
+
+      <div class="notif-row">
+        <span class="notif-ic mail"><i class="fas fa-envelope"></i></span>
+        <div class="notif-body">
+          <div class="notif-title">Order emails</div>
+          <div class="notif-sub">Get an email whenever a new order arrives</div>
+        </div>
+      </div>
+      <input type="email" id="notifEmail" placeholder="you@example.com" autocomplete="email" inputmode="email">
+      <button class="btn-primary" id="notifEmailSave" type="button">Save email</button>
+      <div class="notif-msg" id="notifMsg" role="status"></div>
     </div>
-    <div id="adsUnlockedSection" style="display:none;">
-      <button class="btn-secondary" onclick="goToUploadAds()">Manage Ads (7 Slots)</button>
-    </div>
-  </div>
 
   <!-- Analytics Section -->
   <div id="analyticsSection">
