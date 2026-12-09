@@ -285,13 +285,92 @@ function stopPolling() {
 // ─── Render Messages ───
 // Backend message fields: { id, orderId, senderType (buyer|seller|admin), senderPhone,
 //                           message, images[], isRead, createdAt }
+
+// ─── Delete messages / conversation ───
+// Deleted items are hidden for this seller on this device and the server is asked to delete them too
+// (DELETE /chat/message/:threadId/:messageId and DELETE /chat/thread/:threadId, if the backend supports them).
+function msgKey(m) {
+  return String(m._id || m.id || m.messageId || (m.createdAt + "|" + (m.message || "") + "|" + ((m.images && m.images[0]) || "")));
+}
+function hiddenMsgsKey() { return "hiddenMsgs_" + threadId; }
+function getHiddenMsgs() { try { return JSON.parse(localStorage.getItem(hiddenMsgsKey()) || "[]"); } catch (e) { return []; } }
+function sellerPhoneForStore() { return (currentSeller && currentSeller.phone) || ""; }
+
+function showDeleteSheet(opts) {
+  const old = document.getElementById("delSheet"); if (old) old.remove();
+  const el = document.createElement("div");
+  el.id = "delSheet"; el.className = "del-sheet";
+  el.innerHTML =
+    '<div class="del-sheet-card" role="dialog" aria-modal="true">' +
+      '<div class="del-sheet-icon"><i class="fas fa-trash-can"></i></div>' +
+      '<h3>' + opts.title + '</h3><p>' + opts.text + '</p>' +
+      '<div class="del-sheet-actions"><button class="del-cancel" type="button">Cancel</button>' +
+      '<button class="del-confirm" type="button">Delete</button></div></div>';
+  document.body.appendChild(el);
+  const close = function () { el.remove(); };
+  el.addEventListener("click", function (e) { if (e.target === el) close(); });
+  el.querySelector(".del-cancel").onclick = close;
+  el.querySelector(".del-confirm").onclick = function () { close(); opts.onConfirm(); };
+}
+
+function confirmDeleteMessage(key) {
+  showDeleteSheet({
+    title: "Delete message?",
+    text: "This message will be removed from your chat.",
+    onConfirm: function () { deleteMessage(key); }
+  });
+}
+async function deleteMessage(key) {
+  const hidden = getHiddenMsgs();
+  if (hidden.indexOf(key) === -1) hidden.push(key);
+  try { localStorage.setItem(hiddenMsgsKey(), JSON.stringify(hidden)); } catch (e) {}
+  renderMessages();
+  const msg = chatMessages.find(function (m) { return msgKey(m) === key; });
+  const id = msg && (msg._id || msg.id || msg.messageId);
+  if (id) {
+    try {
+      await fetch(API_BASE + "/chat/message/" + encodeURIComponent(threadId) + "/" + encodeURIComponent(id), {
+        method: "DELETE", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sellerPhone: sellerPhoneForStore() })
+      });
+    } catch (e) {}
+  }
+}
+function confirmDeleteConversation() {
+  showDeleteSheet({
+    title: "Delete conversation?",
+    text: "The whole conversation will be removed from your messages. It comes back only if the customer sends a new message.",
+    onConfirm: deleteConversation
+  });
+}
+async function deleteConversation() {
+  const sp = sellerPhoneForStore();
+  const k = "hiddenThreads_" + sp;
+  let map = {}; try { map = JSON.parse(localStorage.getItem(k) || "{}"); } catch (e) {}
+  map[String(threadId)] = Date.now();
+  try { localStorage.setItem(k, JSON.stringify(map)); } catch (e) {}
+  try {
+    await fetch(API_BASE + "/chat/thread/" + encodeURIComponent(threadId), {
+      method: "DELETE", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ sellerPhone: sp })
+    });
+  } catch (e) {}
+  stopPolling();
+  window.location.replace("sellerChat.html");
+}
+
 function renderMessages() {
   const container = document.getElementById("chatMessages");
   const welcome   = document.getElementById("chatWelcome");
   if (!container) return;
 
-  if (!chatMessages || chatMessages.length === 0) {
-    if (welcome) welcome.style.display = "block";
+  const hiddenList = getHiddenMsgs();
+  const visibleMessages = (chatMessages || []).filter(function (m) { return hiddenList.indexOf(msgKey(m)) === -1; });
+
+  if (visibleMessages.length === 0) {
+    container.innerHTML =
+      '<div class="chat-welcome" id="chatWelcome" style="display:block;"><div class="chat-welcome-icon"><i class="fas fa-comments"></i></div>' +
+      '<h3>No messages</h3><p>Messages you delete are hidden here.</p></div>';
     return;
   }
   if (welcome) welcome.style.display = "none";
@@ -302,7 +381,7 @@ function renderMessages() {
   container.innerHTML = "";
   let lastDate = "";
 
-  chatMessages.forEach(function (msg) {
+  visibleMessages.forEach(function (msg) {
 
     // ── Date separator ──
     const msgDate = new Date(msg.createdAt).toLocaleDateString();
@@ -356,8 +435,11 @@ function renderMessages() {
       ? '<span class="chat-read-status" style="color:' + (msg.isRead ? "#4fc3f7" : "inherit") + '">&#10003;&#10003;</span>'
       : "";
     html += '<div class="chat-message-time">' + timeStr + " " + tick + "</div>";
+    html += '<button class="msg-del" type="button" aria-label="Delete message" title="Delete message"><i class="fas fa-trash-can"></i></button>';
 
     div.innerHTML = html;
+    const delBtn = div.querySelector(".msg-del");
+    if (delBtn) delBtn.addEventListener("click", function (e) { e.stopPropagation(); confirmDeleteMessage(msgKey(msg)); });
     container.appendChild(div);
   });
 
@@ -493,7 +575,7 @@ function shareProduct() {
   const base = parseInt(String(currentProduct.price || "0").replace(/[^\d]/g, "")) || 0;
   const disc = parseInt(String(currentProduct.discount || "0").replace(/[^\d]/g, "")) || 0;
   const fp   = base - disc;
-  const msg  = "📦 " + currentProduct.title + " — Rs. " + fp.toLocaleString();
+  const msg  = "" + currentProduct.title + " — Rs. " + fp.toLocaleString();
   document.getElementById("chatInput").value = msg;
   hideAttachMenu();
   sendMessage();

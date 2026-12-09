@@ -655,3 +655,25 @@ html, body {
   .chat-input-area { max-width: 480px; left: 50%; transform: translateX(-50%); }
   .chat-attach-menu { max-width: 480px; left: 50%; transform: translateX(-50%) translateX(-220px); }
 }
+
+/* ===== Delete message / conversation ===== */
+.chat-header-action { margin-left: auto; width: 38px; height: 38px; border: 0; border-radius: 50%; background: rgba(255,255,255,.16);
+  color: #fff; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+.chat-header-action:hover, .chat-header-action:focus-visible { background: rgba(255,255,255,.28); outline: none; }
+.chat-message { position: relative; }
+.chat-message .msg-del { position: absolute; top: 4px; right: 4px; width: 26px; height: 26px; border: 0; border-radius: 50%;
+  background: rgba(0,0,0,.12); color: inherit; font-size: 11px; display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; opacity: 0; transition: opacity .15s; }
+.chat-message:hover .msg-del, .chat-message:focus-within .msg-del, .chat-message .msg-del:focus-visible { opacity: .85; }
+@media (hover: none) { .chat-message .msg-del { opacity: .55; } }
+.chat-message .msg-del:hover { background: rgba(239,68,68,.9); color: #fff; opacity: 1; }
+.del-sheet { position: fixed; inset: 0; z-index: 10000; background: rgba(0,0,0,.55); display: flex; align-items: flex-end; justify-content: center; padding: 16px; }
+.del-sheet-card { width: 100%; max-width: 420px; background: var(--card); color: var(--text); border-radius: 20px; padding: 22px 20px 18px; box-shadow: 0 20px 60px rgba(0,0,0,.4); }
+.del-sheet-icon { width: 44px; height: 44px; border-radius: 12px; background: rgba(239,68,68,.12); color: #ef4444; display: flex; align-items: center; justify-content: center; font-size: 18px; margin-bottom: 12px; }
+.del-sheet-card h3 { font-size: 17px; margin-bottom: 6px; }
+.del-sheet-card p { font-size: 13.5px; line-height: 1.55; color: var(--text-2); margin-bottom: 18px; }
+.del-sheet-actions { display: flex; gap: 10px; }
+.del-sheet-actions button { flex: 1; border: 0; border-radius: 12px; padding: 12px; font-weight: 700; font-size: 14px; cursor: pointer; font-family: inherit; }
+.del-cancel { background: rgba(128,128,128,.15); color: var(--text); }
+.del-confirm { background: #ef4444; color: #fff; }
+@media (min-width: 600px) { .del-sheet { align-items: center; } }

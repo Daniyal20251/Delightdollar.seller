@@ -7,10 +7,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="DPK Seller">
+<meta name="apple-mobile-web-app-title" content="Delight Seller">
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/icon-192.png">
-<title>Create Your Store - Delightpk</title>
+<title>Create Your Store - Delight Seller</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
@@ -154,7 +154,7 @@ button:disabled{
 <body>
 
 <div class="container">
-  <h2>🛍️ Create Your Store</h2>
+  <h2>Create Your Store</h2>
 
   <label for="file-upload">
     <div class="profile-pic">
@@ -181,16 +181,16 @@ const saveBtn     = document.getElementById("saveBtn");
 
 let selectedFile = null;
 
-// ✅ Seller login check - IMPROVED
+// Seller login check - IMPROVED
 let seller = JSON.parse(localStorage.getItem("seller"));
 console.log("SP.Name - Seller from localStorage:", seller);
 
 if(!seller || !seller.phone){
-  alert("⚠️ Please login first!");
+  alert("Please login first!");
   window.location.href = "login.html";
 }
 
-// ✅ Load existing data (edit mode) - INPUT HAMESHA EMPTY
+// Load existing data (edit mode) - INPUT HAMESHA EMPTY
 async function loadSettings(){
   try{
     console.log("Loading settings for phone:", seller.phone);
@@ -207,7 +207,7 @@ async function loadSettings(){
       plusSign.style.display = "none";
     }
 
-    // ❌ INPUT KO BILKUL EMPTY RAKHNA - KOIBHI AUTO-FILL NAHI
+    // INPUT KO BILKUL EMPTY RAKHNA - KOIBHI AUTO-FILL NAHI
     storeInput.value = "";
     
   }catch(err){
@@ -216,7 +216,7 @@ async function loadSettings(){
 }
 window.onload = loadSettings;
 
-// ✅ Image preview
+// Image preview
 fileInput.addEventListener("change", e=>{
   const file = e.target.files[0];
   if(file){
@@ -231,28 +231,28 @@ fileInput.addEventListener("change", e=>{
   }
 });
 
-// ✅ Save Store (LOGO REQUIRED) - WITH LOADING ANIMATION & REDIRECT FIX
+// Save Store (LOGO REQUIRED) - WITH LOADING ANIMATION & REDIRECT FIX
 async function createStore(){
   const storeName = storeInput.value.trim();
 
   if(!storeName){
-    alert("⚠️ Store name required!");
+    alert("Store name required!");
     return;
   }
 
-  // ❌ Logo mandatory
+  // Logo mandatory
   if(!selectedFile && profileImg.style.display !== "block"){
-    alert("⚠️ Please upload your store logo!");
+    alert("Please upload your store logo!");
     return;
   }
 
-  // 🔥 Loading animation start
+  // Loading animation start
   saveBtn.classList.add("button--loading");
   saveBtn.disabled = true;
 
   const formData = new FormData();
   
-  // ✅ IMPORTANT: Use seller.phone
+  // IMPORTANT: Use seller.phone
   formData.append("phone", seller.phone);
   formData.append("name", storeName);
 
@@ -272,22 +272,22 @@ async function createStore(){
     console.log("Update response:", data);
 
     if(data.success){
-      alert("✅ Store saved successfully!");
+      alert("Store saved successfully!");
       
-      // 🔥 Redirect fix
+      // Redirect fix
       setTimeout(() => {
         window.location.href = "index.html";
       }, 500);
       
     }else{
-      alert("⚠️ " + (data.message || "Something went wrong"));
+      alert("" + (data.message || "Something went wrong"));
       // Loading hatana agar error aaye
       saveBtn.classList.remove("button--loading");
       saveBtn.disabled = false;
     }
 
   }catch(err){
-    alert("⚠️ Server not reachable!");
+    alert("Server not reachable!");
     console.error(err);
     // Loading hatana agar error aaye
     saveBtn.classList.remove("button--loading");

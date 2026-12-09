@@ -8,10 +8,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="DPK Seller">
+<meta name="apple-mobile-web-app-title" content="Delight Seller">
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/icon-192.png">
-  <title>Customer Chats — Delight.pk</title>
+  <title>Messages - Delight Seller</title>
   <style>
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
@@ -522,6 +522,21 @@ html, body {
   border: 2px solid var(--bar-bg);
   box-shadow: 0 2px 6px rgba(239,68,68,0.4);
 }
+
+/* ===== Delete conversation ===== */
+.thread-del { border: 0; background: transparent; color: var(--text-2); width: 32px; height: 32px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 14px; opacity: .7; }
+.thread-del:hover, .thread-del:focus-visible { background: rgba(239,68,68,.12); color: #ef4444; opacity: 1; outline: none; }
+.del-sheet { position: fixed; inset: 0; z-index: 10000; background: rgba(0,0,0,.55); display: flex; align-items: flex-end; justify-content: center; padding: 16px; }
+.del-sheet-card { width: 100%; max-width: 420px; background: var(--card); color: var(--text); border-radius: 20px; padding: 22px 20px 18px; box-shadow: 0 20px 60px rgba(0,0,0,.4); }
+.del-sheet-icon { width: 44px; height: 44px; border-radius: 12px; background: rgba(239,68,68,.12); color: #ef4444; display: flex; align-items: center; justify-content: center; font-size: 18px; margin-bottom: 12px; }
+.del-sheet-card h3 { font-size: 17px; margin-bottom: 6px; }
+.del-sheet-card p { font-size: 13.5px; line-height: 1.55; color: var(--text-2); margin-bottom: 18px; }
+.del-sheet-actions { display: flex; gap: 10px; }
+.del-sheet-actions button { flex: 1; border: 0; border-radius: 12px; padding: 12px; font-weight: 700; font-size: 14px; cursor: pointer; font-family: inherit; }
+.del-cancel { background: var(--search-bg, rgba(128,128,128,.15)); color: var(--text); }
+.del-confirm { background: #ef4444; color: #fff; }
+@media (min-width: 600px) { .del-sheet { align-items: center; } }
 </style>
 </head>
 <body>
@@ -533,7 +548,7 @@ html, body {
     <div class="header-subtitle" id="headerSubtitle">Loading...</div>
   </div>
   <div class="header-actions">
-    <!-- ✅ Live unread message counter -->
+    <!-- Live unread message counter -->
     <div style="position:relative; display:flex; align-items:center;">
       <button class="header-icon-btn" onclick="loadChatThreads()" title="Refresh">
         <i class="fas fa-rotate-right"></i>
@@ -648,7 +663,7 @@ async function loadChatThreads() {
     }
 
     // Normalize backend data - handle different field names
-    // ✅ FIX: Filter only threads belonging to THIS seller
+    // FIX: Filter only threads belonging to THIS seller
     const rawThreads = (data.threads || []).map(t => ({
       threadId: t.threadId || t._id || t.id || t.thread_id,
       buyerPhone: t.buyerPhone || t.buyer || t.buyer_phone || t.buyerId || "",
@@ -660,13 +675,14 @@ async function loadChatThreads() {
       ...t
     }));
 
-    // ✅ Only show threads where sellerPhone matches current seller
+    // Only show threads where sellerPhone matches current seller
     allThreads = rawThreads.filter(t => {
       const tSeller = (t.sellerPhone || "").replace(/\D/g, "");
       const mySeller = (seller.phone || "").replace(/\D/g, "");
       return tSeller === mySeller || tSeller === "" || !t.sellerPhone;
     });
 
+    allThreads = allThreads.filter(t => !isThreadHidden(t));
     console.log("[SellerChat] Filtered threads:", allThreads.length, "of", rawThreads.length);
 
     const unreadCount = allThreads.filter(t => t.unreadCount > 0).length;
@@ -676,7 +692,7 @@ async function loadChatThreads() {
 
     renderThreads(filterByTab(allThreads));
 
-    // ✅ Update nav badge + message counter in header
+    // Update nav badge + message counter in header
     const totalUnread = allThreads.reduce((s, t) => s + (t.unreadCount || 0), 0);
     updateBadges(totalUnread, prevTotalUnread);
 
@@ -692,10 +708,10 @@ async function loadChatThreads() {
   }
 }
 
-// ✅ Flash page title for new messages
+// Flash page title for new messages
 let flashInterval = null;
 function flashTitle(msg) {
-  const original = "Customer Chats — Delight.pk";
+  const original = "Messages - Delight Seller";
   let on = true;
   if (flashInterval) clearInterval(flashInterval);
   flashInterval = setInterval(() => {
@@ -731,6 +747,64 @@ function setFilter(tab, btn) {
   document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   filterThreads(document.getElementById("searchInput").value);
+}
+
+
+// ===== Delete conversation (hidden per seller; reappears only after a newer customer message) =====
+function hiddenThreadsKey() { return "hiddenThreads_" + seller.phone; }
+function getHiddenThreads() { try { return JSON.parse(localStorage.getItem(hiddenThreadsKey()) || "{}"); } catch (e) { return {}; } }
+function isThreadHidden(t) {
+  const map = getHiddenThreads(), at = map[String(t.threadId)];
+  if (!at) return false;
+  if (new Date(t.lastMessage?.createdAt || 0).getTime() > at) {      // newer message arrived -> show again
+    delete map[String(t.threadId)];
+    try { localStorage.setItem(hiddenThreadsKey(), JSON.stringify(map)); } catch (e) {}
+    return false;
+  }
+  return true;
+}
+function showDeleteSheet(opts) {
+  document.getElementById("delSheet")?.remove();
+  const el = document.createElement("div");
+  el.id = "delSheet"; el.className = "del-sheet";
+  el.innerHTML = `
+    <div class="del-sheet-card" role="dialog" aria-modal="true" aria-labelledby="delTitle">
+      <div class="del-sheet-icon"><i class="fas fa-trash-can"></i></div>
+      <h3 id="delTitle">${opts.title}</h3>
+      <p>${opts.text}</p>
+      <div class="del-sheet-actions">
+        <button class="del-cancel" type="button">Cancel</button>
+        <button class="del-confirm" type="button">Delete</button>
+      </div>
+    </div>`;
+  document.body.appendChild(el);
+  const close = () => el.remove();
+  el.addEventListener("click", e => { if (e.target === el) close(); });
+  el.querySelector(".del-cancel").onclick = close;
+  el.querySelector(".del-confirm").onclick = () => { close(); opts.onConfirm(); };
+}
+function confirmDeleteThread(threadId) {
+  showDeleteSheet({
+    title: "Delete conversation?",
+    text: "It will be removed from your messages. It comes back only if the customer sends a new message.",
+    onConfirm: () => deleteThread(threadId)
+  });
+}
+async function deleteThread(threadId) {
+  const map = getHiddenThreads(); map[String(threadId)] = Date.now();
+  try { localStorage.setItem(hiddenThreadsKey(), JSON.stringify(map)); } catch (e) {}
+  allThreads = allThreads.filter(t => String(t.threadId) !== String(threadId));
+  renderThreads(filterByTab(allThreads));
+  const unread = allThreads.filter(t => t.unreadCount > 0).length;
+  document.getElementById("headerSubtitle").textContent = unread > 0
+    ? `${unread} unread conversation${unread > 1 ? "s" : ""}`
+    : `${allThreads.length} conversation${allThreads.length !== 1 ? "s" : ""}`;
+  try {   // also ask the server to delete it (if the endpoint exists)
+    await fetch(`${API_BASE}/chat/thread/${encodeURIComponent(threadId)}`, {
+      method: "DELETE", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ sellerPhone: seller.phone })
+    });
+  } catch (e) {}
 }
 
 function renderThreads(threads) {
@@ -776,7 +850,11 @@ function renderThreads(threads) {
 
   // Bind clicks
   container.querySelectorAll('.chat-thread').forEach(el => {
-    el.addEventListener('click', () => openChat(el.dataset.threadId));
+    el.addEventListener('click', (e) => {
+      const del = e.target.closest('.thread-del');
+      if (del) { e.stopPropagation(); confirmDeleteThread(del.dataset.del); return; }
+      openChat(el.dataset.threadId);
+    });
   });
 }
 
@@ -790,7 +868,7 @@ function threadHTML(thread) {
   const isUnread = thread.unreadCount > 0;
   const lastMsg  = thread.lastMessage;
   const phone    = thread.buyerPhone || '';
-  // ✅ Masked phone: e.g. "03133196XXX"
+  // Masked phone: e.g. "03133196XXX"
   const maskedPhone = maskPhone(phone);
   // Avatar: product image if available, else last 4 digits
   const avatarText = phone.length >= 4 ? phone.slice(-4) : phone;
@@ -800,7 +878,7 @@ function threadHTML(thread) {
   let avatarHtml = '';
   if (productImg) {
     avatarHtml = `<div class="thread-avatar">
-      <img src="${escapeHtml(productImg)}" alt="product" onerror="this.parentElement.classList.add('no-img');this.remove();this.parentElement.textContent='${avatarText}'">
+      <img src="${escapeHtml(productImg)}" alt="product" onerror="var p=this.parentElement;p.classList.add('no-img');this.remove();p.textContent='${avatarText}'">
     </div>`;
   } else {
     avatarHtml = `<div class="thread-avatar no-img">${avatarText}</div>`;
@@ -818,13 +896,13 @@ function threadHTML(thread) {
   }
 
   const msgPreview = lastMsg
-    ? (lastMsg.images?.length ? '📷 Photo' : escapeHtml(lastMsg.message || ''))
+    ? (lastMsg.images?.length ? 'Photo' : escapeHtml(lastMsg.message || ''))
     : 'No messages yet';
 
-  // ✅ productInfo comes from backend: { id, title, image, price }
+  // productInfo comes from backend: { id, title, image, price }
   let productBadge = '';
   if (pi && pi.title) {
-    productBadge = `<div class="thread-product-badge">📦 ${escapeHtml(pi.title)}</div>`;
+    productBadge = `<div class="thread-product-badge">${escapeHtml(pi.title)}</div>`;
   }
 
   return `
@@ -840,6 +918,7 @@ function threadHTML(thread) {
       <div class="thread-meta">
         <span class="thread-time">${time}</span>
         ${isUnread ? `<span class="unread-badge">${thread.unreadCount > 99 ? '99+' : thread.unreadCount}</span>` : ''}
+        <button class="thread-del" type="button" data-del="${thread.threadId}" aria-label="Delete conversation"><i class="fas fa-trash-can"></i></button>
       </div>
     </div>`;
 }
@@ -861,7 +940,7 @@ async function openChat(threadId) {
   }
   localStorage.setItem("currentThreadId", threadId);
 
-  // ✅ Mark messages as read before opening chat
+  // Mark messages as read before opening chat
   try {
     await fetch(API_BASE + "/chat/read/" + threadId, {
       method: "PUT",
@@ -905,12 +984,13 @@ async function backgroundPoll() {
       ...t
     }));
 
-    const filtered = rawThreads.filter(t => {
+    let filtered = rawThreads.filter(t => {
       const tSeller = (t.sellerPhone || "").replace(/\D/g, "");
       const mySeller = (seller.phone || "").replace(/\D/g, "");
       return tSeller === mySeller || tSeller === "" || !t.sellerPhone;
     });
 
+    filtered = filtered.filter(t => !isThreadHidden(t));
     const totalUnread = filtered.reduce((s, t) => s + (t.unreadCount || 0), 0);
     const prevUnread  = allThreads.reduce((s, t) => s + (t.unreadCount || 0), 0);
 
@@ -964,7 +1044,7 @@ function updateBadges(totalUnread, prevUnread) {
   if (totalUnread > prevUnread && prevUnread >= 0) {
     const newCount = totalUnread - prevUnread;
     if (navigator.vibrate) navigator.vibrate([60, 30, 60]);
-    flashTitle(`📩 ${newCount} New Message${newCount > 1 ? 's' : ''}!`);
+    flashTitle(`${newCount} New Message${newCount > 1 ? 's' : ''}!`);
   }
   prevTotalUnread = totalUnread;
 }

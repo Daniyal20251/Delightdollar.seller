@@ -24,7 +24,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const sellerPhone = localStorage.getItem("sellerPhone");
 
   if (!sellerPhone) {
-    itemContainer.innerHTML = `<p style="text-align:center;color:#777;grid-column:1/-1;padding:40px 0;">⚠️ Seller not found! Please login.</p>`;
+    itemContainer.innerHTML = `<p style="text-align:center;color:#777;grid-column:1/-1;padding:40px 0;">Seller not found! Please login.</p>`;
     return;
   }
 
@@ -52,7 +52,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   } catch (err) {
     console.error(err);
-    itemContainer.innerHTML = `<p style="text-align:center;color:#f44336;grid-column:1/-1;padding:40px 0;">⚠️ Error loading products!</p>`;
+    itemContainer.innerHTML = `<p style="text-align:center;color:#f44336;grid-column:1/-1;padding:40px 0;">Error loading products!</p>`;
   }
 });
 
@@ -133,11 +133,11 @@ function createProductCard(item) {
         allProducts = allProducts.filter(p => p.id !== item.id);
         renderProducts(allProducts);
       } else {
-        alert("⚠️ Failed to delete product");
+        alert("Failed to delete product");
       }
     } catch (err) {
       console.error(err);
-      alert("⚠️ Error deleting product");
+      alert("Error deleting product");
     }
   });
 

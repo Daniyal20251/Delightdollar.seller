@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#ff6b00">
-<title>Store Theme - Delightpk</title>
+<title>Store Theme - Delight Seller</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
@@ -272,7 +272,7 @@ header h4 { color: #fff; font-size: 18px; font-weight: 800; flex: 1; }
 
 <header>
   <a class="back-btn" href="index.html"><i class="fas fa-arrow-left"></i></a>
-  <h4>🎨 Custome Theme</h4>
+  <h4>Custome Theme</h4>
 </header>
 
 <div class="active-info">
@@ -302,28 +302,28 @@ let currentTheme = "default";
 let selectedTheme = "default";
 
 const THEMES = [
-  { id:"default", name:"🔥 Delight Orange", desc:"Classic warm orange", headerGrad:"linear-gradient(135deg,#ff5500,#ff7b00,#ff9500)", accent:"#ff6b00", bg:"#f2f2f7", cardBg:"#fff", priceColor:"#ff6b00" },
-  { id:"midnight", name:"🌙 Midnight Blue", desc:"Dark elegant blue", headerGrad:"linear-gradient(135deg,#0f0c29,#302b63,#24243e)", accent:"#818cf8", bg:"#0f0f1a", cardBg:"#1a1a2e", priceColor:"#818cf8" },
-  { id:"rose", name:"🌹 Rose Gold", desc:"Elegant rose & pink", headerGrad:"linear-gradient(135deg,#c94b4b,#e57373,#f48fb1)", accent:"#e57373", bg:"#fff0f3", cardBg:"#fff", priceColor:"#c94b4b" },
-  { id:"forest", name:"🌿 Forest Green", desc:"Natural calm green", headerGrad:"linear-gradient(135deg,#1b5e20,#2e7d32,#43a047)", accent:"#43a047", bg:"#f1f8f1", cardBg:"#fff", priceColor:"#2e7d32" },
-  { id:"ocean", name:"🌊 Ocean Blue", desc:"Fresh cool blue", headerGrad:"linear-gradient(135deg,#0277bd,#0288d1,#29b6f6)", accent:"#0288d1", bg:"#e8f4fd", cardBg:"#fff", priceColor:"#0277bd" },
-  { id:"purple", name:"💜 Royal Purple", desc:"Luxurious purple", headerGrad:"linear-gradient(135deg,#4a148c,#7b1fa2,#ab47bc)", accent:"#7b1fa2", bg:"#f5f0ff", cardBg:"#fff", priceColor:"#7b1fa2" },
-  { id:"golden", name:"✨ Golden Luxury", desc:"Premium gold theme", headerGrad:"linear-gradient(135deg,#b8860b,#daa520,#ffd700)", accent:"#b8860b", bg:"#fffef0", cardBg:"#fff", priceColor:"#b8860b" },
-  { id:"teal", name:"🦋 Teal Breeze", desc:"Modern teal vibes", headerGrad:"linear-gradient(135deg,#00695c,#00897b,#26a69a)", accent:"#00897b", bg:"#e8f5f3", cardBg:"#fff", priceColor:"#00695c" },
-  { id:"sunset", name:"🌅 Sunset Vibes", desc:"Warm golden tones", headerGrad:"linear-gradient(135deg,#f7971e,#ffd200,#f7971e)", accent:"#f7971e", bg:"#fffbf0", cardBg:"#fff", priceColor:"#e07b00" },
-  { id:"cherry", name:"🍒 Cherry Blossom", desc:"Soft pink & white", headerGrad:"linear-gradient(135deg,#e91e8c,#ff5caa,#ff8fc1)", accent:"#e91e8c", bg:"#fff5f9", cardBg:"#fff", priceColor:"#e91e8c" },
-  { id:"slate", name:"🪨 Slate Dark", desc:"Professional dark", headerGrad:"linear-gradient(135deg,#1c1c2e,#2d2d44,#3f3f60)", accent:"#6c8ebf", bg:"#1c1c2e", cardBg:"#2d2d44", priceColor:"#6c8ebf" },
-  { id:"coral", name:"🪸 Coral Reef", desc:"Vibrant coral orange", headerGrad:"linear-gradient(135deg,#ff6b6b,#ff8e53,#ff6b35)", accent:"#ff6b35", bg:"#fff5f0", cardBg:"#fff", priceColor:"#ff6b35" },
-  { id:"indigo", name:"🔷 Indigo Night", desc:"Deep indigo blue", headerGrad:"linear-gradient(135deg,#1a237e,#283593,#3949ab)", accent:"#3949ab", bg:"#eef0ff", cardBg:"#fff", priceColor:"#1a237e" },
-  { id:"mint", name:"🍃 Mint Fresh", desc:"Cool minty green", headerGrad:"linear-gradient(135deg,#00b09b,#96c93d,#00b09b)", accent:"#00b09b", bg:"#f0fff9", cardBg:"#fff", priceColor:"#00897b" },
-  { id:"crimson", name:"❤️ Crimson Power", desc:"Bold deep red", headerGrad:"linear-gradient(135deg,#b71c1c,#c62828,#ef5350)", accent:"#c62828", bg:"#fff5f5", cardBg:"#fff", priceColor:"#b71c1c" },
-  { id:"cyber", name:"🤖 Cyber Neon", desc:"Neon dark futuristic", headerGrad:"linear-gradient(135deg,#000000,#0a0a0a,#1a1a1a)", accent:"#00ffaa", bg:"#080808", cardBg:"#111", priceColor:"#00ffaa" },
-  { id:"lavender", name:"🪻 Lavender Dream", desc:"Soft calming purple", headerGrad:"linear-gradient(135deg,#7c3aed,#8b5cf6,#a78bfa)", accent:"#7c3aed", bg:"#f5f3ff", cardBg:"#fff", priceColor:"#7c3aed" },
-  { id:"earth", name:"🌍 Earthy Brown", desc:"Warm natural tones", headerGrad:"linear-gradient(135deg,#5d4037,#795548,#a1887f)", accent:"#795548", bg:"#fdf8f3", cardBg:"#fff", priceColor:"#5d4037" },
-  { id:"sky", name:"☁️ Sky White", desc:"Clean minimal white", headerGrad:"linear-gradient(135deg,#4facfe,#00f2fe,#4facfe)", accent:"#4facfe", bg:"#f7fbff", cardBg:"#fff", priceColor:"#0288d1" },
-  { id:"aurora", name:"🌌 Aurora Borealis", desc:"Galaxy multicolor", headerGrad:"linear-gradient(135deg,#f953c6,#b91d73,#4776e6)", accent:"#f953c6", bg:"#0d0020", cardBg:"#1a0035", priceColor:"#f953c6" },
-  { id:"olive", name:"🫒 Olive & Cream", desc:"Stylish olive tones", headerGrad:"linear-gradient(135deg,#556b2f,#6b8e23,#808000)", accent:"#6b8e23", bg:"#f8f7f0", cardBg:"#fff", priceColor:"#556b2f" },
-  { id:"black", name:"🖤 Pure Black", desc:"Sleek total dark", headerGrad:"linear-gradient(135deg,#000,#111,#1a1a1a)", accent:"#e0e0e0", bg:"#000", cardBg:"#111", priceColor:"#e0e0e0" }
+  { id:"default", name:"Delight Orange", desc:"Classic warm orange", headerGrad:"linear-gradient(135deg,#ff5500,#ff7b00,#ff9500)", accent:"#ff6b00", bg:"#f2f2f7", cardBg:"#fff", priceColor:"#ff6b00" },
+  { id:"midnight", name:"Midnight Blue", desc:"Dark elegant blue", headerGrad:"linear-gradient(135deg,#0f0c29,#302b63,#24243e)", accent:"#818cf8", bg:"#0f0f1a", cardBg:"#1a1a2e", priceColor:"#818cf8" },
+  { id:"rose", name:"Rose Gold", desc:"Elegant rose & pink", headerGrad:"linear-gradient(135deg,#c94b4b,#e57373,#f48fb1)", accent:"#e57373", bg:"#fff0f3", cardBg:"#fff", priceColor:"#c94b4b" },
+  { id:"forest", name:"Forest Green", desc:"Natural calm green", headerGrad:"linear-gradient(135deg,#1b5e20,#2e7d32,#43a047)", accent:"#43a047", bg:"#f1f8f1", cardBg:"#fff", priceColor:"#2e7d32" },
+  { id:"ocean", name:"Ocean Blue", desc:"Fresh cool blue", headerGrad:"linear-gradient(135deg,#0277bd,#0288d1,#29b6f6)", accent:"#0288d1", bg:"#e8f4fd", cardBg:"#fff", priceColor:"#0277bd" },
+  { id:"purple", name:"Royal Purple", desc:"Luxurious purple", headerGrad:"linear-gradient(135deg,#4a148c,#7b1fa2,#ab47bc)", accent:"#7b1fa2", bg:"#f5f0ff", cardBg:"#fff", priceColor:"#7b1fa2" },
+  { id:"golden", name:"Golden Luxury", desc:"Premium gold theme", headerGrad:"linear-gradient(135deg,#b8860b,#daa520,#ffd700)", accent:"#b8860b", bg:"#fffef0", cardBg:"#fff", priceColor:"#b8860b" },
+  { id:"teal", name:"Teal Breeze", desc:"Modern teal vibes", headerGrad:"linear-gradient(135deg,#00695c,#00897b,#26a69a)", accent:"#00897b", bg:"#e8f5f3", cardBg:"#fff", priceColor:"#00695c" },
+  { id:"sunset", name:"Sunset Vibes", desc:"Warm golden tones", headerGrad:"linear-gradient(135deg,#f7971e,#ffd200,#f7971e)", accent:"#f7971e", bg:"#fffbf0", cardBg:"#fff", priceColor:"#e07b00" },
+  { id:"cherry", name:"Cherry Blossom", desc:"Soft pink & white", headerGrad:"linear-gradient(135deg,#e91e8c,#ff5caa,#ff8fc1)", accent:"#e91e8c", bg:"#fff5f9", cardBg:"#fff", priceColor:"#e91e8c" },
+  { id:"slate", name:"Slate Dark", desc:"Professional dark", headerGrad:"linear-gradient(135deg,#1c1c2e,#2d2d44,#3f3f60)", accent:"#6c8ebf", bg:"#1c1c2e", cardBg:"#2d2d44", priceColor:"#6c8ebf" },
+  { id:"coral", name:"Coral Reef", desc:"Vibrant coral orange", headerGrad:"linear-gradient(135deg,#ff6b6b,#ff8e53,#ff6b35)", accent:"#ff6b35", bg:"#fff5f0", cardBg:"#fff", priceColor:"#ff6b35" },
+  { id:"indigo", name:"Indigo Night", desc:"Deep indigo blue", headerGrad:"linear-gradient(135deg,#1a237e,#283593,#3949ab)", accent:"#3949ab", bg:"#eef0ff", cardBg:"#fff", priceColor:"#1a237e" },
+  { id:"mint", name:"Mint Fresh", desc:"Cool minty green", headerGrad:"linear-gradient(135deg,#00b09b,#96c93d,#00b09b)", accent:"#00b09b", bg:"#f0fff9", cardBg:"#fff", priceColor:"#00897b" },
+  { id:"crimson", name:"Crimson Power", desc:"Bold deep red", headerGrad:"linear-gradient(135deg,#b71c1c,#c62828,#ef5350)", accent:"#c62828", bg:"#fff5f5", cardBg:"#fff", priceColor:"#b71c1c" },
+  { id:"cyber", name:"Cyber Neon", desc:"Neon dark futuristic", headerGrad:"linear-gradient(135deg,#000000,#0a0a0a,#1a1a1a)", accent:"#00ffaa", bg:"#080808", cardBg:"#111", priceColor:"#00ffaa" },
+  { id:"lavender", name:"Lavender Dream", desc:"Soft calming purple", headerGrad:"linear-gradient(135deg,#7c3aed,#8b5cf6,#a78bfa)", accent:"#7c3aed", bg:"#f5f3ff", cardBg:"#fff", priceColor:"#7c3aed" },
+  { id:"earth", name:"Earthy Brown", desc:"Warm natural tones", headerGrad:"linear-gradient(135deg,#5d4037,#795548,#a1887f)", accent:"#795548", bg:"#fdf8f3", cardBg:"#fff", priceColor:"#5d4037" },
+  { id:"sky", name:"Sky White", desc:"Clean minimal white", headerGrad:"linear-gradient(135deg,#4facfe,#00f2fe,#4facfe)", accent:"#4facfe", bg:"#f7fbff", cardBg:"#fff", priceColor:"#0288d1" },
+  { id:"aurora", name:"Aurora Borealis", desc:"Galaxy multicolor", headerGrad:"linear-gradient(135deg,#f953c6,#b91d73,#4776e6)", accent:"#f953c6", bg:"#0d0020", cardBg:"#1a0035", priceColor:"#f953c6" },
+  { id:"olive", name:"Olive & Cream", desc:"Stylish olive tones", headerGrad:"linear-gradient(135deg,#556b2f,#6b8e23,#808000)", accent:"#6b8e23", bg:"#f8f7f0", cardBg:"#fff", priceColor:"#556b2f" },
+  { id:"black", name:"Pure Black", desc:"Sleek total dark", headerGrad:"linear-gradient(135deg,#000,#111,#1a1a1a)", accent:"#e0e0e0", bg:"#000", cardBg:"#111", priceColor:"#e0e0e0" }
 ];
 
 function renderThemes() {
@@ -369,7 +369,7 @@ function selectTheme(id) {
 }
 
 async function applyTheme() {
-  if (!phone) { showToast("⚠️ Please login first!"); return; }
+  if (!phone) { showToast("Please login first!"); return; }
   const btn = document.getElementById("applyBtn");
   btn.disabled = true;
   btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Applying...';
@@ -385,12 +385,12 @@ async function applyTheme() {
       localStorage.setItem("storeTheme", selectedTheme);
       const t = THEMES.find(x => x.id === selectedTheme);
       document.getElementById("activeThemeName").textContent = t ? t.name : selectedTheme;
-      showToast("✅ Theme Applied Successfully!");
+      showToast("Theme Applied Successfully!");
     } else {
-      showToast("❌ Error: " + data.message);
+      showToast("Error: " + data.message);
     }
   } catch(e) {
-    showToast("❌ No internet Connection please try again");
+    showToast("No internet Connection please try again");
   }
   btn.disabled = false;
   btn.innerHTML = '<i class="fas fa-check-circle"></i> Apply Theme';

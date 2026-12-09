@@ -7,10 +7,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="DPK Seller">
+<meta name="apple-mobile-web-app-title" content="Delight Seller">
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/icon-192.png">
-<title>Choose Plan - Delightpk</title>
+<title>Choose Plan - Delight Seller</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="subscription.css">
 </head>
@@ -18,7 +18,7 @@
 
 <div class="container">
   <div class="header">
-    <h1>🚀 Choose Your Seller Plan</h1>
+    <h1>Choose Your Seller Plan</h1>
     <p>Upgrade your store and unlock premium features</p>
   </div>
 
@@ -50,7 +50,7 @@
 
     <!-- PAID PLAN -->
     <div class="plan-card plan-paid">
-      <div class="badge-popular">⭐ RECOMMENDED</div>
+      <div class="badge-popular">RECOMMENDED</div>
       <div class="plan-icon"><i class="fas fa-crown"></i></div>
       <div class="plan-name">Premium Seller</div>
       <div class="plan-price-wrapper">
@@ -78,7 +78,7 @@
 
     <!-- YEARLY PLAN -->
     <div class="plan-card plan-yearly">
-      <div class="badge-popular">💎 BEST VALUE</div>
+      <div class="badge-popular">BEST VALUE</div>
       <div class="plan-icon"><i class="fas fa-gem"></i></div>
       <div class="plan-name">Yearly Premium</div>
       <div class="plan-price-wrapper">
@@ -111,7 +111,7 @@
 <!-- ===== PAYMENT MODAL ===== -->
 <div class="modal-overlay" id="paymentModal">
   <div class="modal-box">
-    <h3>💳 Complete Payment</h3>
+    <h3>Complete Payment</h3>
 
     <!-- QR Code Section -->
     <div class="qr-section">
@@ -132,7 +132,7 @@
 
     <!-- Instructions -->
     <div class="instructions">
-      <strong>📋 Manual Payment Steps:</strong><br>
+      <strong>Manual Payment Steps:</strong><br>
       1. Open EasyPaisa app<br>
       2. Tap <strong>Scan QR</strong><br>
       3. Tap <strong>Enter till number</strong><br>
@@ -167,7 +167,7 @@
 <!-- ===== YEARLY PAYMENT MODAL ===== -->
 <div class="modal-overlay" id="yearlyPaymentModal">
   <div class="modal-box">
-    <h3>💳 Complete Payment</h3>
+    <h3>Complete Payment</h3>
 
     <div class="qr-section">
       <div class="qr-image-wrapper">
@@ -185,7 +185,7 @@
     </div>
 
     <div class="instructions">
-      <strong>📋 Manual Payment Steps:</strong><br>
+      <strong>Manual Payment Steps:</strong><br>
       1. Open EasyPaisa app<br>
       2. Tap <strong>Scan QR</strong><br>
       3. Tap <strong>Enter till number</strong><br>
@@ -217,10 +217,10 @@
 
 <script>
 // ═══════════════════════════════════════════════════════════
-// 🎯 SIRF YAHAN PERCENTAGE LIKHO — BAQUI SAB AUTO CALCULATE
+// SIRF YAHAN PERCENTAGE LIKHO — BAQUI SAB AUTO CALCULATE
 // ═══════════════════════════════════════════════════════════
 const DISCOUNT_PERCENT = 40; 
-const DISCOUNT_PERCENTYear = 40;// <-- 🔥 Yahan 30% ya koi bhi % likho
+const DISCOUNT_PERCENTYear = 40;// Yearly plan discount percentage
 // ═══════════════════════════════════════════════════════════
 
 // Base prices (without discount)
@@ -274,7 +274,7 @@ function closePaymentModal() {
 }
 
 function selectFree() {
-  showToast("✅ Free Plan Active", "Welcome to Delight.pk! You can upgrade anytime.", "fa-store");
+  showToast("Free Plan Active", "Welcome to Delight Seller! You can upgrade anytime.", "fa-store");
   setTimeout(() => window.location.href = "index.html", 1500);
 }
 
@@ -293,11 +293,11 @@ async function verifyYearlyPayment() {
   const phone = document.getElementById('yearlyPaymentPhone').value.trim();
 
   if(!tid || tid.length < 5) {
-    showToast("❌ Invalid TID", "Please enter valid Transaction ID", "fa-times", true);
+    showToast("Invalid TID", "Please enter valid Transaction ID", "fa-times", true);
     return;
   }
   if(!phone || phone.length < 11) {
-    showToast("❌ Invalid Phone", "Please enter valid phone number", "fa-times", true);
+    showToast("Invalid Phone", "Please enter valid phone number", "fa-times", true);
     return;
   }
 
@@ -314,7 +314,7 @@ async function verifyYearlyPayment() {
         transactionId: tid,
         paymentPhone: phone,
         method: 'easypaisa',
-        amount: YEARLY_PRICE,   // 🔥 auto-discounted price
+        amount: YEARLY_PRICE,   // auto-discounted price
         plan: 'yearly'
       })
     });
@@ -339,16 +339,16 @@ async function verifyYearlyPayment() {
       seller.plan = 'yearly';
       localStorage.setItem("seller", JSON.stringify(seller));
 
-      showToast("🎉 Yearly Premium Activated!", `Valid until ${expiresAt.toLocaleDateString()}`, "fa-gem");
+      showToast("Yearly Premium Activated!", `Valid until ${expiresAt.toLocaleDateString()}`, "fa-gem");
       setTimeout(() => window.location.href = "index.html", 2000);
     } else {
-      showToast("❌ Failed", data.message || "Verification failed", "fa-times", true);
+      showToast("Failed", data.message || "Verification failed", "fa-times", true);
       btn.innerHTML = '<i class="fas fa-check-circle"></i> Verify & Activate Yearly';
       btn.disabled = false;
     }
   } catch(err) {
     console.error(err);
-    showToast("❌ Network Error", "Please try again later", "fa-times", true);
+    showToast("Network Error", "Please try again later", "fa-times", true);
     btn.innerHTML = '<i class="fas fa-check-circle"></i> Verify & Activate Yearly';
     btn.disabled = false;
   }
@@ -359,11 +359,11 @@ async function verifyPayment() {
   const phone = document.getElementById('paymentPhone').value.trim();
 
   if(!tid || tid.length < 5) {
-    showToast("❌ Invalid TID", "Please enter valid Transaction ID", "fa-times", true);
+    showToast("Invalid TID", "Please enter valid Transaction ID", "fa-times", true);
     return;
   }
   if(!phone || phone.length < 11) {
-    showToast("❌ Invalid Phone", "Please enter valid phone number", "fa-times", true);
+    showToast("Invalid Phone", "Please enter valid phone number", "fa-times", true);
     return;
   }
 
@@ -380,7 +380,7 @@ async function verifyPayment() {
         transactionId: tid,
         paymentPhone: phone,
         method: 'easypaisa',
-        amount: MONTHLY_PRICE   // 🔥 auto-discounted price
+        amount: MONTHLY_PRICE   // auto-discounted price
       })
     });
 
@@ -404,16 +404,16 @@ async function verifyPayment() {
       seller.plan = 'premium';
       localStorage.setItem("seller", JSON.stringify(seller));
 
-      showToast("🎉 Premium Activated!", `Valid until ${expiresAt.toLocaleDateString()}`, "fa-crown");
+      showToast("Premium Activated!", `Valid until ${expiresAt.toLocaleDateString()}`, "fa-crown");
       setTimeout(() => window.location.href = "index.html", 2000);
     } else {
-      showToast("❌ Failed", data.message || "Verification failed", "fa-times", true);
+      showToast("Failed", data.message || "Verification failed", "fa-times", true);
       btn.innerHTML = '<i class="fas fa-check-circle"></i> Verify & Activate Premium';
       btn.disabled = false;
     }
   } catch(err) {
     console.error(err);
-    showToast("❌ Network Error", "Please try again later", "fa-times", true);
+    showToast("Network Error", "Please try again later", "fa-times", true);
     btn.innerHTML = '<i class="fas fa-check-circle"></i> Verify & Activate Premium';
     btn.disabled = false;
   }

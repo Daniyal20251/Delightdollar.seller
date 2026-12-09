@@ -37,8 +37,10 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
 
-  // API calls cache mat karo
+  // Do not cache API calls
   if (event.request.url.includes('/api/') || event.request.url.includes('firebase')) return;
+  // Never cache cross-origin requests (backend API data, CDNs): avoids stale orders/chats
+  if (new URL(event.request.url).origin !== self.location.origin) return;
 
   event.respondWith(
     fetch(event.request)
@@ -57,19 +59,19 @@ self.addEventListener('fetch', event => {
   );
 });
 
-// Push Notifications (server se aata hai jab naya order place ho)
+// Push Notifications (sent by the server when a new order is placed)
 self.addEventListener('push', event => {
   let data = {};
   try { data = event.data ? event.data.json() : {}; } catch (e) { data = { body: event.data && event.data.text() }; }
   const title = data.title || 'Delightpk Seller';
   const options = {
-    body: data.body || 'Aapka naya order aa gaya!',
+    body: data.body || 'You have received a new order.',
     icon: '/icon-192.png',
     badge: '/icon-192.png',
     tag: data.tag || 'delightpk',      // same order do baar na dikhe
     renotify: true,
     vibrate: [200, 100, 200, 100, 300],
-    requireInteraction: true,          // seller dekhe bina gayab na ho
+    requireInteraction: true,          // stays visible until the seller acts on it
     data: { url: data.url || '/sellerOrders.html' }
   };
   event.waitUntil(self.registration.showNotification(title, options));

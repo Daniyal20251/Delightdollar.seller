@@ -7,10 +7,10 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="DPK Seller">
+  <meta name="apple-mobile-web-app-title" content="Delight Seller">
   <link rel="manifest" href="/manifest.json">
   <link rel="apple-touch-icon" href="/icon-192.png">
-  <title>My Store - Delightpk</title>
+  <title>My Store - Delight Seller</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
@@ -519,13 +519,12 @@
     <div class="logo1">
       <img id="sellerLogo" src="lo.png" alt="Logo">
     </div>
-    <span class="header-title" id="sellerName">DELIGHT.PK</span>
-    </button>
+    <span class="header-title" id="sellerName">My Store</span>
   </header>
 
   <!-- SEARCH BAR -->
   <div class="search-wrap">
-    <input type="text" id="searchInput" placeholder="🔍 Search products..." autocomplete="off">
+    <input type="text" id="searchInput" placeholder="Search products..." autocomplete="off">
     <button onclick="searchItems()" class="search-btn">Search</button>
   </div>
 
@@ -604,7 +603,7 @@
       if (isDark) {
         document.documentElement.setAttribute("data-theme", "dark");
         const knob = document.getElementById("themeKnob");
-        if (knob) { knob.textContent = "☀️"; }
+        if (knob) { knob.textContent = ""; }
       }
     })();
 
@@ -615,11 +614,11 @@
       if (isDark) {
         html.removeAttribute("data-theme");
         localStorage.setItem("darkMode", "false");
-        if (knob) knob.textContent = "🌙";
+        if (knob) knob.textContent = "";
       } else {
         html.setAttribute("data-theme", "dark");
         localStorage.setItem("darkMode", "true");
-        if (knob) knob.textContent = "☀️";
+        if (knob) knob.textContent = "";
       }
     }
 

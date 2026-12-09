@@ -5,11 +5,11 @@ function initTheme() {
   if (isDark) {
     document.documentElement.setAttribute("data-theme", "dark");
     const knob = document.getElementById("themeKnob");
-    if (knob) knob.textContent = "🌙";
+    if (knob) knob.innerHTML = '<i class="fas fa-moon"></i>';
   } else {
     document.documentElement.setAttribute("data-theme", "light");
     const knob = document.getElementById("themeKnob");
-    if (knob) knob.textContent = "☀️";
+    if (knob) knob.innerHTML = '<i class="fas fa-sun"></i>';
   }
 }
 
@@ -18,13 +18,13 @@ function toggleTheme() {
   if (isDark) {
     document.documentElement.setAttribute("data-theme", "light");
     localStorage.setItem("darkMode", "false");
-    document.getElementById("themeKnob").textContent = "☀️";
-    showToast("☀️ Light Mode", "Switched to light theme", "fa-sun");
+    document.getElementById("themeKnob").innerHTML = '<i class="fas fa-sun"></i>';
+    showToast("Light Mode", "Switched to light theme", "fa-sun");
   } else {
     document.documentElement.setAttribute("data-theme", "dark");
     localStorage.setItem("darkMode", "true");
-    document.getElementById("themeKnob").textContent = "🌙";
-    showToast("🌙 Dark Mode", "Switched to dark theme", "fa-moon");
+    document.getElementById("themeKnob").innerHTML = '<i class="fas fa-moon"></i>';
+    showToast("Dark Mode", "Switched to dark theme", "fa-moon");
   }
 }
 
@@ -281,33 +281,33 @@ function updateUIForPlan(plan) {
       domainContent.innerHTML = `
         <div class="domain-status-active">
           <i class="fas fa-check-circle"></i>
-          <p style="color: #22c55e; font-weight: 700; margin-top: 8px;">✅ Domain Active</p>
+          <p style="color: #22c55e; font-weight: 700; margin-top: 8px;">Domain Active</p>
         </div>
         <a class="domain-link" href="https://${activeDomain}" target="_blank">${activeDomain}</a>
         <p class="domain-note">Your store is live on this domain</p>
-        <button class="btn-success" onclick="copyDomainLink('${activeDomain}')" style="margin-top:8px;">📋 Copy Domain Link</button>
+        <button class="btn-success" onclick="copyDomainLink('${activeDomain}')" style="margin-top:8px;">Copy Domain Link</button>
       `;
     } else if (reqStatus === 'approved' && setupStatus === 'pending') {
       domainContent.innerHTML = `
         <div class="domain-status-setup">
           <i class="fas fa-clock"></i>
-          <p style="color: #3b82f6; font-weight: 700; margin-top: 8px;">⏳ DNS Verification Pending</p>
+          <p style="color: #3b82f6; font-weight: 700; margin-top: 8px;">DNS Verification Pending</p>
           <p class="domain-note" style="margin-top:5px;">Domain: <b>${domain}</b></p>
         </div>
         <p class="domain-note" style="margin-top: 10px;">You have configured DNS. Admin is verifying your settings...</p>
-        <button class="btn-domain" onclick="checkDomainStatus()" style="margin-top:8px;">🔄 Check Status</button>
+        <button class="btn-domain" onclick="checkDomainStatus()" style="margin-top:8px;">Check Status</button>
       `;
     } else if (reqStatus === 'approved' && setupStatus === 'not_started') {
       domainContent.innerHTML = `
         <div class="domain-status-approved">
           <i class="fas fa-check-circle"></i>
-          <p style="color: #22c55e; font-weight: 700; margin-top: 8px;">✅ Domain Approved!</p>
+          <p style="color: #22c55e; font-weight: 700; margin-top: 8px;">Domain Approved!</p>
           <p class="domain-note" style="margin-top:5px;">Domain: <b>${domain}</b></p>
         </div>
         <div class="domain-instructions" style="margin-top:15px; background: rgba(34, 197, 94, 0.08); border-color: #22c55e;">
           <h5 style="color: #22c55e;"><i class="fas fa-cogs"></i> Setup DNS Records (GoDaddy / Namecheap):</h5>
-          <p style="margin: 10px 0 6px; font-weight: 600;">📌 Step 1 — Login to your domain registrar and open DNS Settings</p>
-          <p style="margin: 8px 0 4px; font-weight: 600;">🔷 Add 4 A Records (Root Domain <code>@</code>):</p>
+          <p style="margin: 10px 0 6px; font-weight: 600;">Step 1 — Login to your domain registrar and open DNS Settings</p>
+          <p style="margin: 8px 0 4px; font-weight: 600;">Add 4 A Records (Root Domain <code>@</code>):</p>
           <table style="width:100%; border-collapse:collapse; font-size:13px;">
             <thead><tr style="background:rgba(34,197,94,0.15);">
               <th style="padding:6px 8px; text-align:left;">Type</th>
@@ -322,7 +322,7 @@ function updateUIForPlan(plan) {
               <tr><td style="padding:5px 8px;">A</td><td>@</td><td><b style="color:#22c55e;">185.199.111.153</b></td><td>auto</td></tr>
             </tbody>
           </table>
-          <p style="margin: 12px 0 4px; font-weight: 600;">🔶 Add 1 CNAME Record (www subdomain):</p>
+          <p style="margin: 12px 0 4px; font-weight: 600;">Add 1 CNAME Record (www subdomain):</p>
           <table style="width:100%; border-collapse:collapse; font-size:13px;">
             <thead><tr style="background:rgba(34,197,94,0.15);">
               <th style="padding:6px 8px; text-align:left;">Type</th>
@@ -334,7 +334,7 @@ function updateUIForPlan(plan) {
               <tr><td style="padding:5px 8px;">CNAME</td><td>www</td><td><b style="color:#22c55e;">daniyal20251.github.io</b></td><td>auto</td></tr>
             </tbody>
           </table>
-          <p style="margin-top:12px; font-size:13px;">⏱️ DNS changes usually take <b>5–30 minutes</b> to propagate. Once done, click the button below.</p>
+          <p style="margin-top:12px; font-size:13px;">DNS changes usually take <b>5–30 minutes</b> to propagate. Once done, click the button below.</p>
         </div>
         <button class="btn-success" onclick="markSetupDone()" style="margin-top:10px;">
           <i class="fas fa-check-double"></i> I Have Configured DNS
@@ -345,29 +345,29 @@ function updateUIForPlan(plan) {
       domainContent.innerHTML = `
         <div class="domain-status-pending">
           <i class="fas fa-clock"></i>
-          <p style="color: #f59e0b; font-weight: 700; margin-top: 8px;">⏳ Under Review</p>
+          <p style="color: #f59e0b; font-weight: 700; margin-top: 8px;">Under Review</p>
           <p class="domain-note" style="margin-top:5px;">Requested: <b>${domain}</b></p>
         </div>
         <p class="domain-note" style="margin-top: 10px;">Admin is reviewing your domain request. Please wait for approval.</p>
-        <button class="btn-domain" onclick="checkDomainStatus()" style="margin-top:8px;">🔄 Check Status</button>
+        <button class="btn-domain" onclick="checkDomainStatus()" style="margin-top:8px;">Check Status</button>
       `;
     } else if (reqStatus === 'rejected' && domain) {
       domainContent.innerHTML = `
         <div class="domain-status-rejected">
           <i class="fas fa-times-circle"></i>
-          <p style="color: #ef4444; font-weight: 700; margin-top: 8px;">❌ Request Rejected</p>
+          <p style="color: #ef4444; font-weight: 700; margin-top: 8px;">Request Rejected</p>
           <p class="domain-note">${plan.domainRejectedReason || 'Contact admin for details'}</p>
         </div>
         <p class="domain-note" style="margin:10px 0;">You can submit a new request:</p>
         <input type="text" class="domain-input" id="domainInput" placeholder="your-domain.com">
-        <button class="btn-domain" onclick="saveDomain()" style="width:100%; padding:10px; font-size:14px;">📝 Submit New Request</button>
+        <button class="btn-domain" onclick="saveDomain()" style="width:100%; padding:10px; font-size:14px;">Submit New Request</button>
       `;
     } else {
       domainContent.innerHTML = `
         <p class="domain-note" style="margin-bottom:10px;">Connect your own domain to your store</p>
         <input type="text" class="domain-input" id="domainInput" placeholder="your-domain.com or shop.yourdomain.com">
-        <button class="btn-domain" onclick="saveDomain()" style="width:100%; padding:10px; font-size:14px;">📝 Request Domain</button>
-        <p class="domain-note" style="margin-top:10px;">⚠️ Do NOT use delightpk.shop</p>
+        <button class="btn-domain" onclick="saveDomain()" style="width:100%; padding:10px; font-size:14px;">Request Domain</button>
+        <p class="domain-note" style="margin-top:10px;">Do NOT use delightpk.shop</p>
       `;
     }
 
@@ -391,7 +391,7 @@ function updateUIForPlan(plan) {
     }
     premiumBadge.style.display = 'none';
     domainSection.classList.add('locked');
-    domainContent.innerHTML = `<p class="domain-note" id="domainNote">🔒 Upgrade to Premium to connect your own domain</p>`;
+    domainContent.innerHTML = `<p class="domain-note" id="domainNote">Upgrade to Premium to connect your own domain</p>`;
     if (adsLockedOverlay) adsLockedOverlay.style.display = 'block';
     if (adsUnlockedSection) adsUnlockedSection.style.display = 'none';
     if (analyticsLockedOverlay) analyticsLockedOverlay.style.display = 'block';
@@ -414,7 +414,7 @@ function checkAnalyticsAccess(event) {
   const isPremium = sellerPlan && (sellerPlan.plan === 'premium' || sellerPlan.plan === 'yearly') && !sellerPlan.isExpired;
   if (!isPremium) {
     event.preventDefault();
-    showToast("🔒 Premium Feature", "Analytics is only available for Premium users. Upgrade now!", "fa-lock");
+    showToast("Premium Feature", "Analytics is only available for Premium users. Upgrade now!", "fa-lock");
     setTimeout(() => { window.location.href = "subscription.html"; }, 1500);
     return false;
   }
@@ -453,7 +453,7 @@ async function loadSellerProducts() {
     sellerProducts = products || [];
     if (countBadge) countBadge.textContent = sellerProducts.length;
     if (!sellerProducts.length) {
-      listContainer.innerHTML = `<div class="products-empty"><i class="fas fa-box-open"></i><p>No products uploaded yet</p><button class="btn-upload-first" onclick="goToSellerPanel()">📤 Upload Your First Product</button></div>`;
+      listContainer.innerHTML = `<div class="products-empty"><i class="fas fa-box-open"></i><p>No products uploaded yet</p><button class="btn-upload-first" onclick="goToSellerPanel()">Upload Your First Product</button></div>`;
       return;
     }
     listContainer.innerHTML = sellerProducts.map(p => {
@@ -467,7 +467,7 @@ async function loadSellerProducts() {
     }).join('');
   } catch (err) {
     console.error("Load products error:", err);
-    listContainer.innerHTML = `<div class="products-error"><i class="fas fa-exclamation-circle"></i><p>Failed to load products</p><button class="btn-retry" onclick="loadSellerProducts()">🔄 Retry</button></div>`;
+    listContainer.innerHTML = `<div class="products-error"><i class="fas fa-exclamation-circle"></i><p>Failed to load products</p><button class="btn-retry" onclick="loadSellerProducts()">Retry</button></div>`;
   }
 }
 
@@ -527,7 +527,7 @@ function initStarRating() {
 // ===== SUBMIT FAKE REVIEW =====
 async function submitFakeReview() {
   if (!selectedProductId) {
-    showToast("⚠️ Select Product", "Please select a product from the list first", "fa-exclamation-triangle");
+    showToast("Select Product", "Please select a product from the list first", "fa-exclamation-triangle");
     return;
   }
   const buyerName = document.getElementById('fakeBuyerName').value.trim();
@@ -535,7 +535,7 @@ async function submitFakeReview() {
   const rating = parseInt(document.getElementById('fakeRatingValue').value) || 5;
   const seller = getSeller();
   if (!buyerName) {
-    showToast("⚠️ Missing Name", "Please enter a buyer name", "fa-exclamation-triangle");
+    showToast("Missing Name", "Please enter a buyer name", "fa-exclamation-triangle");
     return;
   }
   const fakePhone = '03' + Math.floor(100000000 + Math.random() * 899999999);
@@ -546,7 +546,7 @@ async function submitFakeReview() {
   formData.append('rating', rating);
   formData.append('message', message);
   try {
-    showToast("⏳ Submitting...", "Adding fake review...", "fa-spinner fa-spin");
+    showToast("Submitting...", "Adding fake review...", "fa-spinner fa-spin");
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 20000);
     const res = await fetch(`${API_BASE}/admin/add-fake-review/${selectedProductId}`, {
@@ -555,16 +555,16 @@ async function submitFakeReview() {
     clearTimeout(timeout);
     const data = await res.json();
     if (data.success) {
-      showToast("✅ Success!", "Fake review added successfully", "fa-check");
+      showToast("Success!", "Fake review added successfully", "fa-check");
       document.getElementById('fakeBuyerName').value = '';
       document.getElementById('fakeReviewMessage').value = '';
       loadFakeReviewsForProduct(selectedProductId);
     } else {
-      showToast("❌ Error", data.message || "Failed to add review", "fa-times");
+      showToast("Error", data.message || "Failed to add review", "fa-times");
     }
   } catch (err) {
     console.error("Submit fake review error:", err);
-    showToast("❌ Error", "Network error. Please try again.", "fa-times");
+    showToast("Error", "Network error. Please try again.", "fa-times");
   }
 }
 
@@ -616,18 +616,18 @@ async function saveDomain() {
   if (!input) return;
   const domain = input.value.trim().toLowerCase();
   if (!domain || !domain.includes('.')) {
-    showToast("⚠️ Invalid Domain", "Please enter a valid domain like: yourstore.com", "fa-exclamation-triangle");
+    showToast("Invalid Domain", "Please enter a valid domain like: yourstore.com", "fa-exclamation-triangle");
     return;
   }
   if (domain.includes('delightpk.shop') || domain.includes('vercel.app') || domain.includes('railway.app')) {
-    showToast("❌ Not Allowed", "Use your own domain, not our platform domain", "fa-times");
+    showToast("Not Allowed", "Use your own domain, not our platform domain", "fa-times");
     return;
   }
   const seller = getSeller();
-  if (!seller) { showToast("❌ Error", "Please login first", "fa-times"); return; }
+  if (!seller) { showToast("Error", "Please login first", "fa-times"); return; }
   saveDomainData({ domain, status: 'pending', setupStatus: 'not_started', requestedAt: new Date().toISOString() });
   updateUIForPlan({ plan: 'premium', isExpired: false, domainRequestStatus: 'pending', domainSetupStatus: 'not_started', domainRequest: domain });
-  showToast("✅ Request Sent", "Domain request submitted. Waiting for admin approval...", "fa-check");
+  showToast("Request Sent", "Domain request submitted. Waiting for admin approval...", "fa-check");
   try {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 15000);
@@ -637,29 +637,29 @@ async function saveDomain() {
     });
     clearTimeout(timeout);
     const data = await res.json();
-    if (!data.success) showToast("⚠️ Server Error", data.message || "Saved locally, will sync later", "fa-exclamation-triangle");
+    if (!data.success) showToast("Server Error", data.message || "Saved locally, will sync later", "fa-exclamation-triangle");
   } catch (err) {
-    showToast("ℹ️ Saved Locally", "Request saved. Will sync when online.", "fa-info-circle");
+    showToast("ℹSaved Locally", "Request saved. Will sync when online.", "fa-info-circle");
   }
 }
 
 async function checkDomainStatus() {
   const seller = getSeller();
   if (!seller) return;
-  showToast("🔄 Checking...", "Fetching latest status from server", "fa-sync");
+  showToast("Checking...", "Fetching latest status from server", "fa-sync");
   const plan = await fetchFullPlanStatus();
   if (plan) {
     updateUIForPlan(plan);
     if (plan.domainRequestStatus === 'approved' && plan.domainSetupStatus === 'not_started') {
-      showToast("✅ Approved!", `Your domain ${plan.domainRequest} is approved. Please configure DNS.`, "fa-check");
+      showToast("Approved!", `Your domain ${plan.domainRequest} is approved. Please configure DNS.`, "fa-check");
     } else if (plan.domainRequestStatus === 'approved' && plan.domainSetupStatus === 'pending') {
-      showToast("⏳ Pending", "DNS verification in progress. Please wait.", "fa-clock");
+      showToast("Pending", "DNS verification in progress. Please wait.", "fa-clock");
     } else if (plan.domainRequestStatus === 'pending') {
-      showToast("⏳ Pending", "Still under admin review. Please wait.", "fa-clock");
+      showToast("Pending", "Still under admin review. Please wait.", "fa-clock");
     } else if (plan.domainRequestStatus === 'rejected') {
-      showToast("❌ Rejected", plan.domainRejectedReason || "Domain request rejected", "fa-times");
+      showToast("Rejected", plan.domainRejectedReason || "Domain request rejected", "fa-times");
     } else if (plan.domainStatus === 'active' || plan.domainSetupStatus === 'verified') {
-      showToast("✅ Active!", "Your domain is now live!", "fa-check");
+      showToast("Active!", "Your domain is now live!", "fa-check");
     }
   } else {
     const localData = getDomainData();
@@ -673,10 +673,10 @@ async function markSetupDone() {
   const seller = getSeller();
   const localData = getDomainData();
   const domain = localData?.domain || sellerPlan?.domainRequest || sellerPlan?.customDomain;
-  if (!domain) { showToast("❌ Error", "No domain found", "fa-times"); return; }
+  if (!domain) { showToast("Error", "No domain found", "fa-times"); return; }
   saveDomainData({ domain, status: 'approved', setupStatus: 'pending', setupDoneAt: new Date().toISOString() });
   updateUIForPlan({ plan: 'premium', isExpired: false, domainRequestStatus: 'approved', domainSetupStatus: 'pending', domainRequest: domain });
-  showToast("✅ Submitted", "Admin will verify your DNS configuration", "fa-check");
+  showToast("Submitted", "Admin will verify your DNS configuration", "fa-check");
   try {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 15000);
@@ -686,19 +686,19 @@ async function markSetupDone() {
     });
     clearTimeout(timeout);
     const data = await res.json();
-    if (data.success) { showToast("✅ Confirmed", data.message, "fa-check"); }
-    else { showToast("⚠️ Note", data.message, "fa-exclamation-triangle"); }
+    if (data.success) { showToast("Confirmed", data.message, "fa-check"); }
+    else { showToast("Note", data.message, "fa-exclamation-triangle"); }
   } catch (err) {
-    showToast("⚠️ Sync Issue", "Saved locally. Will retry.", "fa-exclamation-triangle");
+    showToast("Sync Issue", "Saved locally. Will retry.", "fa-exclamation-triangle");
   }
 }
 
 function copyDomainLink(domain) {
   const link = `https://${domain}`;
   navigator.clipboard.writeText(link).then(() => {
-    showToast("✅ Copied!", "Domain link copied to clipboard", "fa-check");
+    showToast("Copied!", "Domain link copied to clipboard", "fa-check");
   }).catch(() => {
-    showToast("❌ Error", "Could not copy", "fa-times");
+    showToast("Error", "Could not copy", "fa-times");
   });
 }
 
@@ -718,7 +718,7 @@ function toggleSection(bodyId, arrowId) {
 // ===== KYC SECTION TOGGLE WITH LOCK =====
 function toggleKycSection() {
   if (currentKycStatus === "approved") {
-    showToast("🔒 Verified", "Your identity is already verified. KYC section is locked.", "fa-lock");
+    showToast("Verified", "Your identity is already verified. KYC section is locked.", "fa-lock");
     return;
   }
   toggleSection("kycBody", "kycArrow");
@@ -817,7 +817,7 @@ function renderKycStatus(kyc) {
 async function submitKyc() {
   const seller = getSeller();
   if (!seller) {
-    showToast("❌ Error", "Please login first", "fa-times");
+    showToast("Error", "Please login first", "fa-times");
     return;
   }
 
@@ -827,21 +827,21 @@ async function submitKyc() {
   const hasCnicBack = cnicBackInput && cnicBackInput.files && cnicBackInput.files[0];
 
   if (!kycName) {
-    showToast("⚠️ Name Required", "Please enter your full name for identity verification.", "fa-exclamation-triangle");
+    showToast("Name Required", "Please enter your full name for identity verification.", "fa-exclamation-triangle");
     kycBusinessNameInput && kycBusinessNameInput.focus();
     return;
   }
   if (!kycPhone) {
-    showToast("⚠️ Phone Required", "Please enter your phone number for identity verification.", "fa-exclamation-triangle");
+    showToast("Phone Required", "Please enter your phone number for identity verification.", "fa-exclamation-triangle");
     kycPhoneInput && kycPhoneInput.focus();
     return;
   }
   if (!hasCnicFront) {
-    showToast("⚠️ CNIC Front Required", "Please upload the front image of your CNIC.", "fa-exclamation-triangle");
+    showToast("CNIC Front Required", "Please upload the front image of your CNIC.", "fa-exclamation-triangle");
     return;
   }
   if (!hasCnicBack) {
-    showToast("⚠️ CNIC Back Required", "Please upload the back image of your CNIC.", "fa-exclamation-triangle");
+    showToast("CNIC Back Required", "Please upload the back image of your CNIC.", "fa-exclamation-triangle");
     return;
   }
 
@@ -885,9 +885,9 @@ async function submitKyc() {
 
       await refreshKycStatus();
 
-      showToast("✅ Verification Submitted!", "Your identity verification request has been submitted. Please wait for NADRA Verification or Manual Verification approval.", "fa-id-card");
+      showToast("Verification Submitted!", "Your identity verification request has been submitted. Please wait for NADRA Verification or Manual Verification approval.", "fa-id-card");
     } else {
-      showToast("❌ Submission Failed", data.message || "Your verification could not be submitted. Please try again.", "fa-times");
+      showToast("Submission Failed", data.message || "Your verification could not be submitted. Please try again.", "fa-times");
       if (kycBtn) {
         kycBtn.disabled = false;
         kycBtn.style.opacity = "1";
@@ -896,7 +896,7 @@ async function submitKyc() {
     }
   } catch (err) {
     console.error("KYC submit error:", err);
-    showToast("❌ Network Error", "Please check your internet connection and try again.", "fa-times");
+    showToast("Network Error", "Please check your internet connection and try again.", "fa-times");
     if (kycBtn) {
       kycBtn.disabled = false;
       kycBtn.style.opacity = "1";
@@ -962,7 +962,7 @@ function updateBadge(count) {
     badge.style.display = "flex";
     if (checkedOnce && count > lastOrderCount) {
       const newOrders = count - lastOrderCount;
-      showToast("🛒 New Order" + (newOrders > 1 ? "s" : "") + "!", `${newOrders} new order${newOrders > 1 ? 's' : ''} received.`, "fa-box-open");
+      showToast("New Order" + (newOrders > 1 ? "s" : "") + "!", `${newOrders} new order${newOrders > 1 ? 's' : ''} received.`, "fa-box-open");
     }
   } else { badge.style.display = "none"; }
   lastOrderCount = count;
@@ -979,7 +979,7 @@ function updateChatBadge(count) {
     badge.style.display = "flex";
     if (chatCheckedOnce && count > lastChatCount) {
       const newMsgs = count - lastChatCount;
-      showToast("💬 New Message" + (newMsgs > 1 ? "s" : "") + "!", `${newMsgs} new message${newMsgs > 1 ? 's' : ''} received.`, "fa-comments");
+      showToast("New Message" + (newMsgs > 1 ? "s" : "") + "!", `${newMsgs} new message${newMsgs > 1 ? 's' : ''} received.`, "fa-comments");
     }
   } else { badge.style.display = "none"; }
   lastChatCount = count;
@@ -1024,7 +1024,7 @@ function copyStoreLink() {
   const link = storeLink.href;
   if (!link) return;
   navigator.clipboard.writeText(link).then(() => {
-    showToast("✅ Copied!", "Store link copied to clipboard", "fa-check");
+    showToast("Copied!", "Store link copied to clipboard", "fa-check");
   }).catch(() => {
     const input = document.createElement("input");
     input.value = link;
@@ -1032,7 +1032,7 @@ function copyStoreLink() {
     input.select();
     document.execCommand("copy");
     document.body.removeChild(input);
-    showToast("✅ Copied!", "Store link copied to clipboard", "fa-check");
+    showToast("Copied!", "Store link copied to clipboard", "fa-check");
   });
 }
 
@@ -1052,9 +1052,9 @@ async function loadSettings() {
     }
     if (data.name) {
       storeInput.value = data.name;
-      document.getElementById("welcomeText").innerText = "Hello, " + data.name + " 👋";
+      document.getElementById("welcomeText").innerText = "Hello, " + data.name;
     } else {
-      document.getElementById("welcomeText").innerText = "Hello, " + (seller.name || "Seller") + " 👋";
+      document.getElementById("welcomeText").innerText = "Hello, " + (seller.name || "Seller");
     }
     if (data.delivery) deliveryInput.value = data.delivery;
     if (data.advanceDelivery) advanceDeliveryInput.value = data.advanceDelivery;
@@ -1116,7 +1116,7 @@ async function loadSettings() {
 
   } catch (err) {
     console.error("Load settings error:", err.message);
-    document.getElementById("welcomeText").innerText = "Hello, " + (seller?.name || "Seller") + " 👋";
+    document.getElementById("welcomeText").innerText = "Hello, " + (seller?.name || "Seller");
     updateUIForPlan(null);
   }
 }
@@ -1125,12 +1125,13 @@ window.addEventListener("load", async () => {
   await loadSettings();
   loaderOverlay.classList.add("hidden");
   mainContainer.classList.add("loaded");
+  if (typeof window.onDashboardReady === "function") window.onDashboardReady();
 });
 
 // ===== UPDATE PROFILE =====
 async function updateProfile() {
   if (!seller) {
-    showToast("❌ Error", "Please login first", "fa-times");
+    showToast("Error", "Please login first", "fa-times");
     return;
   }
 
@@ -1146,7 +1147,7 @@ async function updateProfile() {
     formData.append("advanceDelivery", advanceDeliveryInput.value || "");
   } else if (isPremium && !kycApproved) {
     if (advanceDeliveryInput && advanceDeliveryInput.value) {
-      showToast("🔒 Verification Required", "Please complete NADRA Verification or Manual Verification to activate Advance Delivery.", "fa-id-card");
+      showToast("Verification Required", "Please complete NADRA Verification or Manual Verification to activate Advance Delivery.", "fa-id-card");
     }
     formData.append("advanceDelivery", "");
   } else {
@@ -1179,7 +1180,7 @@ async function updateProfile() {
     const data = await res.json();
 
     if (data.success) {
-      document.getElementById("welcomeText").innerText = "Hello, " + (storeInput.value || seller.name || "Seller") + " 👋";
+      document.getElementById("welcomeText").innerText = "Hello, " + (storeInput.value || seller.name || "Seller");
       if (data.seller?.logo) {
         profileImg.src = data.seller.logo;
         profileImg.style.display = "block";
@@ -1219,13 +1220,13 @@ async function updateProfile() {
         }
       }
       kycFieldsChanged = false;
-      showToast("✅ Success!", "Store updated successfully", "fa-check");
+      showToast("Success!", "Store updated successfully", "fa-check");
     } else {
-      showToast("⚠️ Error", data.message || "Something went wrong", "fa-exclamation-triangle");
+      showToast("Error", data.message || "Something went wrong", "fa-exclamation-triangle");
     }
   } catch (err) {
     console.error("Update error:", err.message);
-    showToast("⚠️ Error", "Cannot update store. Check connection.", "fa-exclamation-triangle");
+    showToast("Error", "Cannot update store. Check connection.", "fa-exclamation-triangle");
   }
 }
 
@@ -1269,8 +1270,8 @@ function checkPremiumExpiry(plan) {
 
   if (plan.isExpired || msLeft <= 0) {
     alert.className = 'state-danger';
-    alertIcon.textContent = '🚨';
-    alertTitle.textContent = '⚠️  DANGER ZONE — Premium Subscription Expired';
+    alertIcon.innerHTML = '<i class="fas fa-triangle-exclamation"></i>';
+    alertTitle.textContent = 'Premium subscription expired';
     alertSub.innerHTML =
       `Your Premium plan expired on <strong>${expireDate}</strong>. ` +
       `Your store is now in <strong>Danger Zone</strong> and will be <strong>permanently shut down</strong> unless you renew immediately. ` +
@@ -1280,11 +1281,11 @@ function checkPremiumExpiry(plan) {
 
     document.body.classList.add('danger-zone');
 
-    if (badge) { badge.style.display = 'inline'; badge.textContent = '⚠ DANGER ZONE'; }
+    if (badge) { badge.style.display = 'inline'; badge.textContent = 'DANGER ZONE'; }
 
   } else if (daysLeft <= 10) {
     alert.className = 'state-warning';
-    alertIcon.textContent = '⏰';
+    alertIcon.innerHTML = '<i class="fas fa-triangle-exclamation"></i>';
     alertTitle.textContent = `Premium Plan Expiring in ${daysLeft} Day${daysLeft === 1 ? '' : 's'}`;
     alertSub.innerHTML =
       `Your Premium subscription will expire on <strong>${expireDate}</strong>. ` +

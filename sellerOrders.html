@@ -7,10 +7,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="DPK Seller">
+<meta name="apple-mobile-web-app-title" content="Delight Seller">
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/icon-192.png">
-<title>Seller Orders - Delightpk</title>
+<title>Seller Orders - Delight Seller</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
@@ -448,7 +448,7 @@ async function loadOrders(){
   try{
     const res = await fetch(`${API_BASE}/seller-orders/${seller.phone}`);
     let orders = await res.json();
-    if(!orders || orders.length===0){ container.innerHTML="<p style='text-align:center;color:var(--text-secondary);'>📭 No orders yet</p>"; return; }
+    if(!orders || orders.length===0){ container.innerHTML="<p style='text-align:center;color:var(--text-secondary);'>No orders yet</p>"; return; }
 
     // Sort by most recent first
     orders.sort((a,b)=> new Date(b.createdAt) - new Date(a.createdAt));
@@ -457,7 +457,7 @@ async function loadOrders(){
     container.innerHTML = "";
 
     if (filteredOrders.length === 0) {
-      container.innerHTML = `<p style='text-align:center;color:var(--text-secondary);margin-top:20px;'>📭 No ${currentFilter} orders</p>`;
+      container.innerHTML = `<p style='text-align:center;color:var(--text-secondary);margin-top:20px;'>No ${currentFilter} orders</p>`;
       return;
     }
 

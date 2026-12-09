@@ -8,19 +8,19 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="DPK Seller">
+<meta name="apple-mobile-web-app-title" content="Delight Seller">
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/icon-192.png">
-  <title>Sign Up - Delightpk</title>
+  <title>Sign Up - Delight Seller</title>
 </head>
 <body>
   <!-- Toast Container -->
   <div class="toast-container" id="toastContainer"></div>
 
   <div class="delight">
-    <h2>Hy👋</h2>
+    <h2>Hy</h2>
     <h2>WELCOME TO</h2>
-    <h1>DELIGHT SHOP🛍</h1>
+    <h1>Delight Seller</h1>
   </div>
 
   <div class="logo">
@@ -33,7 +33,7 @@
       <input type="text" id="name" required placeholder="Please enter your name"><br>
       <input type="number" id="phone" required placeholder="Please enter your phone number" minlength="11" maxlength="11"><br>
 
-      <!-- 👁️ Eye Toggle Password -->
+      <!-- Eye Toggle Password -->
       <div class="password-wrapper">
         <input type="password" id="pass" required placeholder="Minimum 6 characters" minlength="6">
         <span class="toggle-password" onclick="togglePassword()">
@@ -50,7 +50,7 @@
     <p style="margin-top:12px; font-size:13px; text-align:center;">
       Already have an account?
       <a href="login.html" style="color:#ef6c00; text-decoration:none; font-weight:bold;">
-        🔑 Login
+        Login
       </a>
     </p>
   </div>
@@ -136,17 +136,17 @@
       const pass = document.getElementById("pass").value.trim();
 
       if (!name) {
-        showToast("⚠️ Please enter your name", "warning");
+        showToast("Please enter your name", "warning");
         return;
       }
 
       if (phone.length !== 11) {
-        showToast("⚠️ Phone number must be 11 digits", "warning");
+        showToast("Phone number must be 11 digits", "warning");
         return;
       }
 
       if (pass.length < 6) {
-        showToast("⚠️ Password must be at least 6 characters", "warning");
+        showToast("Password must be at least 6 characters", "warning");
         return;
       }
 
@@ -180,7 +180,7 @@
 
           console.log("Saved to localStorage:", sellerData);
 
-          // ✅ Step 2: Also create seller in database
+          // Step 2: Also create seller in database
           try {
             console.log("Creating seller in database...");
 
@@ -200,19 +200,19 @@
             console.log("Seller create error (might already exist):", e);
           }
 
-          showToast("✅ Signup successful! Redirecting...", "success", 2000);
+          showToast("Signup successful! Redirecting...", "success", 2000);
 
           setTimeout(() => {
             window.location.href = "SP.Name.html";
           }, 1500);
         } else {
           setLoading(false);
-          showToast(data.message || "❌ Signup failed. Try again.", "error");
+          showToast(data.message || "Signup failed. Try again.", "error");
         }
       } catch (err) {
         console.error(err);
         setLoading(false);
-        showToast("⚠️ Unable to connect. Please check backend.", "error");
+        showToast("Unable to connect. Please check backend.", "error");
       }
     });
   </script>

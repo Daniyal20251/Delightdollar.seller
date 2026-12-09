@@ -7,10 +7,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="DPK Seller">
+<meta name="apple-mobile-web-app-title" content="Delight Seller">
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/icon-192.png">
-<title>Product Details - Delightpk</title>
+<title>Product Details - Delight Seller</title>
 </head>
 <style>
 :root {
@@ -261,7 +261,7 @@ header h4 {
 </div>
 
 <script>
-// 🔹 formatDescription(): Paragraph + Bullets
+// formatDescription(): Paragraph + Bullets
 function formatDescription(desc) {
   if (!desc) return "";
 
@@ -298,7 +298,7 @@ function formatDescription(desc) {
   return `<ul>${lines.map(l => `<li>${l}</li>`).join("")}</ul>`;
 }
 
-// 🔹 Render product details
+// Render product details
 window.onload = () => {
   const product = JSON.parse(localStorage.getItem("selectedItem"));
 

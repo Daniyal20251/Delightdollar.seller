@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- ===== PRIMARY SEO ===== -->
-    <title>Delightpk Seller Portal - Sell Online in Pakistan | Register & Manage Your Store</title>
-    <meta name="description" content="Join Delightpk Seller Portal — sell your products online across Pakistan. Manage your store, track orders, upload products and grow your business. Register as a seller today!">
-    <meta name="keywords" content="sell online Pakistan, seller portal Pakistan, delightpk seller, online selling Pakistan, ecommerce seller Pakistan, apna store banao Pakistan, products sell karo Pakistan, seller account Pakistan, online business Pakistan, sell products Pakistan, delightpk seller registration">
+    <title>Delight Seller - Manage Your Store, Products and Orders</title>
+    <meta name="description" content="Delight Seller: manage your store, products, orders and customer messages in one dashboard.">
+    <meta name="keywords" content="sell online Pakistan, seller portal Pakistan, Delight Seller, ecommerce seller Pakistan, create online store Pakistan, seller account Pakistan, online business Pakistan, seller registration">
     <meta name="author" content="Delightpk">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
     <meta name="googlebot" content="index, follow">
@@ -31,19 +31,19 @@
     <!-- ===== OPEN GRAPH ===== -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://seller.delightpk.shop/">
-    <meta property="og:title" content="Delightpk Seller Portal - Sell Online in Pakistan">
+    <meta property="og:title" content="Delight Seller - Sell Online in Pakistan">
     <meta property="og:description" content="Start selling online in Pakistan with Delightpk. Upload products, manage orders, track analytics and grow your business. Join thousands of sellers!">
     <meta property="og:image" content="https://delightpk.shop/Delightpk.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Delightpk Seller Portal Pakistan">
+    <meta property="og:image:alt" content="Delight Seller Pakistan">
     <meta property="og:site_name" content="Delightpk">
     <meta property="og:locale" content="en_PK">
 
     <!-- ===== TWITTER CARD ===== -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@delightpk">
-    <meta name="twitter:title" content="Delightpk Seller Portal - Sell Online in Pakistan">
+    <meta name="twitter:title" content="Delight Seller - Sell Online in Pakistan">
     <meta name="twitter:description" content="Sell your products online across Pakistan. Easy setup, fast payouts, real-time order tracking.">
     <meta name="twitter:image" content="https://delightpk.shop/Delightpk.png">
 
@@ -52,9 +52,9 @@
     {
       "@context": "https://schema.org",
       "@type": "WebPage",
-      "name": "Delightpk Seller Portal",
+      "name": "Delight Seller",
       "url": "https://seller.delightpk.shop/",
-      "description": "Sell online in Pakistan with Delightpk Seller Portal. Manage products, orders, analytics and grow your online business.",
+      "description": "Sell online in Pakistan with Delight Seller. Manage products, orders, analytics and grow your online business.",
       "inLanguage": "en-PK",
       "isPartOf": {
         "@type": "WebSite",
@@ -97,11 +97,15 @@
     <!-- ===== CSS ===== -->
     <link rel="preconnect" href="https://cdnjs.cloudflare.com">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="./SellerProfile.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="./SellerProfile.css">
+<link rel="stylesheet" href="./Dashboard.css">
 
     <!-- ===== PWA ===== -->
     <meta name="theme-color" content="#ff6b00">
-    <meta name="application-name" content="Delightpk Seller">
+    <meta name="application-name" content="Delight Seller">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Delight Seller">
@@ -114,27 +118,33 @@
     <meta http-equiv="Expires" content="0">
 </head>
 
-<body>
+<body data-view="home">
 
 <!-- ===== PREMIUM EXPIRY ALERT BANNER ===== -->
 <div id="premiumExpiryAlert">
   <div class="alert-inner">
-    <div class="alert-icon" id="alertIcon">⚠️</div>
+    <div class="alert-icon" id="alertIcon"><i class="fas fa-triangle-exclamation"></i></div>
     <div class="alert-body">
       <div class="alert-title" id="alertTitle">Premium Plan Expiring Soon</div>
       <div class="alert-subtitle" id="alertSubtitle"></div>
-      <button class="alert-action-btn" onclick="goToSubscription()" id="alertActionBtn">🔄 Renew Now</button>
+      <button class="alert-action-btn" onclick="goToSubscription()" id="alertActionBtn">Renew Now</button>
     </div>
-    <button class="alert-close-btn" onclick="document.getElementById('premiumExpiryAlert').style.display='none'" id="alertCloseBtn" title="Dismiss">✕</button>
+    <button class="alert-close-btn" onclick="document.getElementById('premiumExpiryAlert').style.display='none'" id="alertCloseBtn" title="Dismiss"><i class="fas fa-xmark"></i></button>
   </div>
 </div>
-<!-- ========================================= -->
-<!-- Theme Toggle -->
-<div class="theme-switch-wrapper">
-  <div class="theme-switch" id="themeSwitch" onclick="toggleTheme()">
-    <div class="knob" id="themeKnob">☀️</div>
+
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html" aria-label="Delight Seller dashboard">
+      <span class="brand-mark"><img src="Delight icons/D-mark-clean.png" alt="" onerror="this.style.display='none'"></span>
+      <span class="brand-name">Delight<span>Seller</span></span>
+    </a>
+    <button class="icon-btn theme-switch" id="themeSwitch" onclick="toggleTheme()" aria-label="Switch light or dark theme" title="Switch theme"><span class="knob" id="themeKnob"><i class="fas fa-moon"></i></span></button>
+    <a class="icon-btn" href="#settings" id="settingsLink" aria-label="Settings" title="Settings"><i class="fas fa-gear"></i></a>
   </div>
-</div>
+</header>
+
 <!-- Loader Overlay -->
 <div id="loaderOverlay">
   <div class="loader-ring"></div>
@@ -145,14 +155,90 @@
 <div class="toast-container" id="toastContainer"></div>
 
 
-<div class="container" id="mainContainer">
-  <h2>My Profile <span id="premiumBadge" style="display:none;"><span class="premium-badge"><i class="fas fa-crown"></i> PREMIUM</span></span><span id="dangerZoneBadge"></span></h2>
 
-  <div id="planStatus" class="plan-status free">
-    <i class="fas fa-spinner fa-spin"></i> Loading plan...
-  </div>
 
-  <div class="profile-row">
+<main class="container" id="mainContainer">
+
+  <!-- ================= DASHBOARD ================= -->
+  <section id="viewHome">
+    <div class="hero">
+      <div class="hero-avatar" id="homeAvatar" aria-hidden="true">D</div>
+      <div class="hero-text">
+        <div class="hero-greet" id="homeGreeting">Welcome back</div>
+        <div class="hero-name"><span id="homeStoreName">Your store</span><span id="premiumBadge" style="display:none;"><span class="premium-badge"><i class="fas fa-crown"></i> PREMIUM</span></span><span id="dangerZoneBadge"></span></div>
+        <div id="planStatus" class="plan-status free"><i class="fas fa-spinner fa-spin"></i> Loading plan...</div>
+      </div>
+    </div>
+
+    <div class="strip" role="group" aria-label="Store summary">
+      <a class="strip-cell" href="sellerOrders.html" onclick="goToOrders()"><div class="strip-num hot" id="statPending">-</div><div class="strip-label">Pending orders</div></a>
+      <a class="strip-cell" href="sellerOrders.html" onclick="goToOrders()"><div class="strip-num" id="statOrders">-</div><div class="strip-label">Total orders</div></a>
+      <a class="strip-cell" href="myStore.html" onclick="goToMyStore()"><div class="strip-num" id="statProducts">-</div><div class="strip-label">Products</div></a>
+      <a class="strip-cell" href="sellerChat.html"><div class="strip-num" id="statChats">-</div><div class="strip-label">Unread messages</div></a>
+    </div>
+
+    <div class="section-head"><h3>Manage your store</h3></div>
+    <div class="tiles">
+      <a class="tile primary" href="Seller Panel.html">
+        <span class="tile-ic"><i class="fas fa-plus"></i></span>
+        <span><div class="tile-title">Add product</div><div class="tile-sub">List a new item for sale</div></span>
+      </a>
+      <a class="tile" style="--tc:var(--c-products)" href="myStore.html" onclick="goToMyStore()">
+        <span class="tile-ic"><i class="fas fa-store"></i></span>
+        <span><div class="tile-title">My store</div><div class="tile-sub">View and edit your products</div></span>
+      </a>
+      <a class="tile" style="--tc:var(--c-orders)" href="sellerOrders.html" onclick="goToOrders()">
+        <span class="tile-ic"><i class="fas fa-receipt"></i></span>
+        <span><div class="tile-title">Orders</div><div class="tile-sub">Confirm and track deliveries</div></span>
+        <span class="tile-badge" id="tileOrderBadge"></span>
+      </a>
+      <a class="tile" style="--tc:var(--c-chat)" href="sellerChat.html">
+        <span class="tile-ic"><i class="fas fa-comments"></i></span>
+        <span><div class="tile-title">Messages</div><div class="tile-sub">Reply to your customers</div></span>
+        <span class="tile-badge" id="tileChatBadge"></span>
+      </a>
+      <a class="tile" style="--tc:var(--c-analytics)" href="Analytics.html" data-premium="1" onclick="return tileGate(event,this)">
+        <span class="tile-ic"><i class="fas fa-chart-line"></i></span>
+        <span><div class="tile-title">Analytics</div><div class="tile-sub">Views, clicks and sales</div></span>
+        <i class="fas fa-lock tile-lock"></i>
+      </a>
+      <a class="tile" style="--tc:var(--c-ads)" href="Sellers Ads.html" data-premium="1" onclick="return tileGate(event,this)">
+        <span class="tile-ic"><i class="fas fa-bullhorn"></i></span>
+        <span><div class="tile-title">Ads</div><div class="tile-sub">Manage your 7 ad slots</div></span>
+        <i class="fas fa-lock tile-lock"></i>
+      </a>
+      <a class="tile" style="--tc:var(--c-theme)" href="storeTheme.html" data-premium="1" onclick="return tileGate(event,this)">
+        <span class="tile-ic"><i class="fas fa-palette"></i></span>
+        <span><div class="tile-title">Store theme</div><div class="tile-sub">Colors for your storefront</div></span>
+        <i class="fas fa-lock tile-lock"></i>
+      </a>
+      <a class="tile" style="--tc:var(--c-plan)" href="subscription.html">
+        <span class="tile-ic"><i class="fas fa-crown"></i></span>
+        <span><div class="tile-title">Plan and billing</div><div class="tile-sub">Upgrade or renew</div></span>
+      </a>
+    </div>
+
+    <div class="store-link-box" id="storeLinkBox" style="display:none;">
+      <span class="sl-ic"><i class="fas fa-link"></i></span>
+      <div class="sl-body"><p>Your store link</p><a id="storeLink" href="#" target="_blank" rel="noopener"></a></div>
+      <button class="btn-success" onclick="copyStoreLink()"><i class="fas fa-copy"></i> Copy</button>
+    </div>
+
+    <button class="upsell" id="upgradeBtn" onclick="goToSubscription()" style="display:none;">
+      <i class="fas fa-crown"></i><span>Upgrade to Premium - Rs.1499/month<br><span style="font-weight:500;color:var(--txt-2);font-size:12px;">Unlock analytics, ads, themes and your own domain</span></span><i class="fas fa-chevron-right"></i>
+    </button>
+  </section>
+
+  <!-- ================= SETTINGS ================= -->
+  <section id="viewSettings" hidden>
+    <div class="view-title">
+      <a class="icon-btn" href="#home" aria-label="Back to dashboard"><i class="fas fa-arrow-left"></i></a>
+      <h1>Settings</h1>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title"><i class="fas fa-shop"></i> Store profile and delivery</div>
+      <div class="profile-row">
     <div class="profile-pic" id="profilePicContainer">
       <span class="plus-sign">+</span>
       <img id="profile-img" src="" style="display:none;">
@@ -174,9 +260,13 @@
     <div id="advanceLockMsg" class="security-lock-msg" style="display:none;"></div>
   </div>
 
-  <button class="btn-primary" onclick="updateProfile()">💾 Save & Continue</button>
+  <button class="btn-primary" onclick="updateProfile()">Save & Continue</button>
 
-  <!-- ===== PAYMENT METHODS SECTION ===== -->
+  
+    </div>
+
+    <div class="section-head"><h3>Payments and verification</h3></div>
+    <!-- ===== PAYMENT METHODS SECTION ===== -->
   <div class="settings-section" id="paymentSection">
     <div class="settings-section-header" onclick="toggleSection('paymentBody', 'paymentArrow')">
       <div class="settings-section-title">
@@ -232,7 +322,7 @@
         <input type="file" id="jazzcashQrInput" accept="image/*" style="display:none">
       </div>
 
-      <button class="btn-primary" onclick="updateProfile()">💾 Save Payment Methods</button>
+      <button class="btn-primary" onclick="updateProfile()">Save Payment Methods</button>
     </div>
   </div>
 
@@ -295,26 +385,23 @@
     </div>
   </div>
 
-  <div class="store-link-box" id="storeLinkBox" style="display:none;">
-    <p>🔗 Your Store Link</p>
-    <a id="storeLink" href="#" target="_blank"></a>
-    <button class="btn-success" onclick="copyStoreLink()">📋 Copy Link</button>
-  </div>
+  
 
-<!-- ===== STORE THEME SECTION ===== -->
+    <div class="section-head"><h3>Store appearance and domain</h3></div>
+    <!-- ===== STORE THEME SECTION ===== -->
 <div id="themeSectionWrapper">
     <!-- Locked Overlay (Free Plan) -->
     <div class="theme-locked-overlay" id="themeLockedOverlay" onclick="goToSubscription()">
         <div class="theme-locked-content">
             <i class="fas fa-lock"></i>
             <p>Store Theme Locked</p>
-            <span class="upgrade-text">🔓 Upgrade to Premium to customize your store theme</span>
+            <span class="upgrade-text">Upgrade to Premium to customize your store theme</span>
         </div>
     </div>
     
     <!-- Unlocked Section (Premium) -->
     <div class="theme-section" id="themeSection" style="display:none;" onclick="location.href='storeTheme.html'">
-        <div style="width:44px;height:44px;background:linear-gradient(135deg,#ff5500,#ff9500);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px;">🎨</div>
+        <div style="width:44px;height:44px;background:linear-gradient(135deg,#ff5500,#ff9500);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px;"></div>
         <div style="flex:1">
           <div style="font-size:14px;font-weight:800;color:var(--txt-1)">Store Theme</div>
           <div style="font-size:11.5px;color:var(--accent);font-weight:600;margin-top:2px" id="currentThemeLabel">
@@ -324,25 +411,26 @@
         <i class="fas fa-chevron-right" style="color:var(--accent);font-size:13px"></i>
     </div>
 </div>
-  <!-- ====================================== -->
-
   <!-- Custom Domain Section -->
   <div class="domain-section locked" id="domainSection">
     <h4><i class="fas fa-globe"></i> Custom Domain</h4>
     <div id="domainContent">
-      <p class="domain-note" id="domainNote">🔒 Upgrade to Premium to connect your own domain</p>
+      <p class="domain-note" id="domainNote">Upgrade to Premium to connect your own domain</p>
     </div>
   </div>
 
-  <!-- Ads Section -->
+  
+
+    <div class="section-head"><h3>Promotion and insights</h3></div>
+    <!-- Ads Section -->
   <div id="adsSection">
     <div class="ads-locked-overlay" id="adsLockedOverlay" onclick="goToSubscription()">
       <i class="fas fa-lock"></i>
       <p>Ads Management Locked</p>
-      <span class="upgrade-text">🔓 Upgrade to Premium to unlock 7 Ad slots</span>
+      <span class="upgrade-text">Upgrade to Premium to unlock 7 Ad slots</span>
     </div>
     <div id="adsUnlockedSection" style="display:none;">
-      <button class="btn-secondary" onclick="goToUploadAds()">📢 Manage Ads (7 Slots)</button>
+      <button class="btn-secondary" onclick="goToUploadAds()">Manage Ads (7 Slots)</button>
     </div>
   </div>
 
@@ -351,18 +439,21 @@
     <div class="analytics-locked-overlay" id="analyticsLockedOverlay" onclick="goToSubscription()">
       <i class="fas fa-lock"></i>
       <p>Analytics Locked</p>
-      <span class="upgrade-text">🔓 Upgrade to Premium to unlock Analytics</span>
+      <span class="upgrade-text">Upgrade to Premium to unlock Analytics</span>
     </div>
     <div id="analyticsUnlockedSection" style="display:none;">
     </div>
   </div>
 
-  <!-- ===== FAKE REVIEWS SECTION (PREMIUM ONLY) ===== -->
+  
+
+    <div class="section-head"><h3>Customer reviews</h3></div>
+    <!-- ===== FAKE REVIEWS SECTION (PREMIUM ONLY) ===== -->
   <div id="fakeReviewsSection">
     <div class="fake-reviews-locked-overlay" id="fakeReviewsLockedOverlay" onclick="goToSubscription()">
       <i class="fas fa-lock"></i>
       <p>Fake Reviews Manager Locked</p>
-      <span class="upgrade-text">🔓 Upgrade to Premium to add unlimited fake reviews</span>
+      <span class="upgrade-text">Upgrade to Premium to add unlimited fake reviews</span>
     </div>
     <div id="fakeReviewsUnlockedSection" style="display:none;">
       <!-- Product Toggle List -->
@@ -435,87 +526,33 @@
   </div>
 
   <div id="adsBtnWrapper" style="display:none;">
-    <button class="btn-secondary" onclick="goToUploadAds()">📢 Upload Ads (Admin)</button>
+    <button class="btn-secondary" onclick="goToUploadAds()">Upload Ads (Admin)</button>
   </div>
 
-  <button class="btn-premium" id="upgradeBtn" onclick="goToSubscription()" style="display:none;">
-    <i class="fas fa-crown"></i> Upgrade to Premium - Rs.1499/month
-  </button>
+  
 
-  <p id="welcomeText"></p>
-  <button class="btn-danger" onclick="logout()">🚪 Logout</button>
-</div>
+    <p id="welcomeText"></p>
+    <button class="btn-danger" onclick="logout()"><i class="fas fa-right-from-bracket"></i> Log out</button>
+  </section>
+</main>
 
-<div class="bar">
-   <a href="index.html" class="active"><i class="fas fa-user"></i> Profile</a>
-   <a href="myStore.html" onclick="goToMyStore()">
-    <i class="fas fa-store"></i>Store</a>
-   <a href="sellerOrders.html" onclick="goToOrders()" id="nav-orders"><i class="fas fa-box"></i> My Orders
-    <span class="nav-badge" id="orderBadge" style="display:none;">0</span></a>
-   <a href="sellerChat.html" id="nav-chat"><i class="fas fa-comments"></i> Chat
-    <span class="nav-badge" id="chatBadge" style="display:none;">0</span></a>
-   <a href="Analytics.html" id="nav-analytics" onclick="return checkAnalyticsAccess(event)"><i class="fas fa-chart-line"></i> Analytics</a>
-</div>
-  <script src="index.js"></script>
+<nav class="bar" aria-label="Main">
+  <a href="index.html" class="active" id="nav-home"><i class="fas fa-table-cells-large"></i><span>Dashboard</span></a>
+  <a href="myStore.html" onclick="goToMyStore()"><i class="fas fa-store"></i><span>Store</span></a>
+  <a href="sellerOrders.html" onclick="goToOrders()" id="nav-orders"><i class="fas fa-receipt"></i><span>Orders</span><span class="nav-badge" id="orderBadge" style="display:none;">0</span></a>
+  <a href="sellerChat.html" id="nav-chat"><i class="fas fa-comments"></i><span>Messages</span><span class="nav-badge" id="chatBadge" style="display:none;">0</span></a>
+  <a href="Analytics.html" id="nav-analytics" onclick="return checkAnalyticsAccess(event)"><i class="fas fa-chart-line"></i><span>Analytics</span></a>
+</nav>
 
-  <!-- ✅ Chat Badge Counter -->
-  <script>
-  (function() {
-    const API_BASE = "https://delight-lilac.vercel.app";
-    let prevUnread = -1;
-
-    function getSeller() {
-      try {
-        const s = localStorage.getItem("seller");
-        if (!s) return null;
-        const p = JSON.parse(s);
-        return p && p.phone ? p : null;
-      } catch(e) { return null; }
-    }
-
-    function updateChatBadge(count) {
-      const badge = document.getElementById("chatBadge");
-      if (!badge) return;
-      if (count > 0) {
-        badge.textContent = count > 99 ? "99+" : count;
-        badge.style.display = "flex";
-        if (prevUnread >= 0 && count > prevUnread && typeof showToast === "function") {
-          const diff = count - prevUnread;
-          showToast("💬 " + diff + " New Message" + (diff > 1 ? "s" : "") + "!", "", "fa-comments");
-        }
-      } else {
-        badge.style.display = "none";
-      }
-      prevUnread = count;
-    }
-
-    async function checkChatBadge() {
-      const seller = getSeller();
-      if (!seller) return;
-      try {
-        const res = await fetch(API_BASE + "/seller/chat/" + seller.phone);
-        if (!res.ok) return;
-        const data = await res.json();
-        if (!data.success || !Array.isArray(data.threads)) return;
-        const total = data.threads.reduce((sum, t) => sum + (t.unreadCount || 0), 0);
-        updateChatBadge(total);
-      } catch(e) {}
-    }
-
-    document.addEventListener("DOMContentLoaded", function() {
-      checkChatBadge();
-      setInterval(checkChatBadge, 8000);
-    });
-  })();
-  </script>
-
-  <!-- ===== PWA: Service Worker + Download App Banner ===== -->
-  <script>
+<script src="index.js"></script>
+<script src="/notifications.js"></script>
+<script src="dashboard.js"></script>
+<script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('/sw.js')
-          .then(reg => console.log('✅ Seller PWA Ready!', reg.scope))
-          .catch(err => console.log('❌ SW Error:', err));
+          .then(reg => console.log('Seller PWA Ready!', reg.scope))
+          .catch(err => console.log('SW Error:', err));
       });
     }
 
@@ -528,7 +565,7 @@
       banner.id = 'pwa-banner';
       banner.innerHTML = `
         <div style="position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:white;border-radius:16px;padding:14px 18px;box-shadow:0 8px 32px rgba(0,0,0,0.2);display:flex;align-items:center;gap:12px;z-index:99999;max-width:320px;width:90%;animation:pwaSlide 0.4s ease;">
-          <img src="/icon-192.png" style="width:44px;height:44px;border-radius:10px;flex-shrink:0;" alt="Delightpk Seller">
+          <img src="/icon-192.png" style="width:44px;height:44px;border-radius:10px;flex-shrink:0;" alt="Delight Seller">
           <div style="flex:1">
             <div style="font-weight:700;font-size:13px;color:#1a1a1a;">Delight Seller App</div>
             <div style="font-size:11px;color:#666;margin-top:2px;">Download The App</div>
@@ -558,22 +595,22 @@
       });
     }
   </script>
-
-  <script>
+<script>
   // Show active theme name on profile page
   (async function() {
-    const phone = localStorage.getItem("sellerPhone");
+    let phone = localStorage.getItem("sellerPhone");
+    if (!phone) { try { phone = (JSON.parse(localStorage.getItem("seller") || "null") || {}).phone; } catch (e) {} }
     const el = document.getElementById("activeThemeDisplay");
     if (!el) return;
     const THEME_NAMES = {
-      default:"🔥 Delight Orange", midnight:"🌙 Midnight Blue", rose:"🌹 Rose Gold",
-      forest:"🌿 Forest Green", ocean:"🌊 Ocean Blue", purple:"💜 Royal Purple",
-      golden:"✨ Golden Luxury", teal:"🦋 Teal Breeze", sunset:"🌅 Sunset Vibes",
-      cherry:"🍒 Cherry Blossom", slate:"🪨 Slate Dark", coral:"🪸 Coral Reef",
-      indigo:"🔷 Indigo Night", mint:"🍃 Mint Fresh", crimson:"❤️ Crimson Power",
-      cyber:"🤖 Cyber Neon", lavender:"🪻 Lavender Dream", earth:"🌍 Earthy Brown",
-      sky:"☁️ Sky White", aurora:"🌌 Aurora Borealis", olive:"🫒 Olive & Cream",
-      black:"🖤 Pure Black"
+      default:"Delight Orange", midnight:"Midnight Blue", rose:"Rose Gold",
+      forest:"Forest Green", ocean:"Ocean Blue", purple:"Royal Purple",
+      golden:"Golden Luxury", teal:"Teal Breeze", sunset:"Sunset Vibes",
+      cherry:"Cherry Blossom", slate:"Slate Dark", coral:"Coral Reef",
+      indigo:"Indigo Night", mint:"Mint Fresh", crimson:"Crimson Power",
+      cyber:"Cyber Neon", lavender:"Lavender Dream", earth:"Earthy Brown",
+      sky:"Sky White", aurora:"Aurora Borealis", olive:"Olive & Cream",
+      black:"Pure Black"
     };
     try {
       const res = await fetch("https://delight-lilac.vercel.app/seller-theme/" + phone);
@@ -586,7 +623,5 @@
     }
   })();
   </script>
-
-<script src="/notifications.js"></script>
 </body>
 </html>

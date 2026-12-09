@@ -10,10 +10,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="DPK Seller">
+<meta name="apple-mobile-web-app-title" content="Delight Seller">
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/icon-192.png">
-<title>Premium Analytics - Delight.pk</title>
+<title>Premium Analytics - Delight Seller</title>
 </head>
 <body>
 
@@ -69,7 +69,7 @@
   <div class="chart-card">
     <div class="chart-header">
       <div>
-        <div class="chart-title">📉 Sales Overview</div>
+        <div class="chart-title">Sales Overview</div>
         <div class="chart-subtitle">Revenue trend over time</div>
       </div>
       <div class="time-filter">
@@ -87,7 +87,7 @@
   <div class="chart-card">
     <div class="chart-header">
       <div>
-        <div class="chart-title">📊 Order Status</div>
+        <div class="chart-title">Order Status</div>
         <div class="chart-subtitle">Current order breakdown</div>
       </div>
     </div>
@@ -114,7 +114,7 @@
   <div class="chart-card">
     <div class="chart-header">
       <div>
-        <div class="chart-title">🏆 Top Selling Products</div>
+        <div class="chart-title">Top Selling Products</div>
         <div class="chart-subtitle">Best performers (excluding cancelled)</div>
       </div>
     </div>
@@ -127,7 +127,7 @@
   <div class="chart-card">
     <div class="chart-header">
       <div>
-        <div class="chart-title">👁️ Top Viewed Products</div>
+        <div class="chart-title">Top Viewed Products</div>
         <div class="chart-subtitle">Most popular products by views</div>
       </div>
     </div>
@@ -140,7 +140,7 @@
   <div class="chart-card">
     <div class="chart-header">
       <div>
-        <div class="chart-title">⏰ Peak Hours</div>
+        <div class="chart-title">Peak Hours</div>
         <div class="chart-subtitle">When your customers shop most</div>
       </div>
     </div>
@@ -176,7 +176,7 @@ if(!seller) window.location.href = "login.html";
 let salesChart, statusChart, hourlyChart;
 let allOrders = [];
 let currentPeriod = '7d';
-let allProducts = []; // Seller ke sab products
+let allProducts = []; // All products of this seller
 
 function showToast(title, message, icon="fa-bell") {
   const container = document.getElementById("toastContainer");
@@ -578,7 +578,7 @@ async function loadAnalytics() {
 
   } catch(err) {
     console.error("Analytics load error:", err);
-    showToast("⚠️ Error", "Failed to load analytics data", "fa-exclamation-triangle");
+    showToast("Error", "Failed to load analytics data", "fa-exclamation-triangle");
     document.getElementById('loaderOverlay').classList.add('hidden');
   }
 }

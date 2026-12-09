@@ -1,7 +1,7 @@
 {
-  "name": "Delightpk Seller",
-  "short_name": "DPK Seller",
-  "description": "Delightpk Seller Portal - Apna store manage karo Pakistan mein",
+  "name": "Delight Seller",
+  "short_name": "Delight",
+  "description": "Delight Seller - manage your store, products and orders",
   "start_url": "/?source=pwa",
   "display": "standalone",
   "background_color": "#ff6b00",
@@ -22,7 +22,7 @@
       "purpose": "any"
     },
     {
-      "src": "/icon-512.png",
+      "src": "/icon-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -36,12 +36,12 @@
     {
       "name": "My Orders",
       "url": "/sellerOrders.html",
-      "description": "Orders dekhein"
+      "description": "View your orders"
     },
     {
       "name": "Add Product",
       "url": "/Seller Panel.html",
-      "description": "Naya product add karein"
+      "description": "Add a new product"
     },
     {
       "name": "Analytics",
@@ -51,7 +51,7 @@
     {
       "name": "My Store",
       "url": "/myStore.html",
-      "description": "Apna store dekhein"
+      "description": "View your store"
     }
   ],
   "id": "/"

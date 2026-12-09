@@ -8,19 +8,19 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="DPK Seller">
+<meta name="apple-mobile-web-app-title" content="Delight Seller">
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/icon-192.png">
-  <title>Login - Delightpk</title>
+  <title>Login - Delight Seller</title>
 </head>
 <body>
   <!-- Toast Container -->
   <div class="toast-container" id="toastContainer"></div>
 
   <div class="delight">
-    <h2>Welcome Back 👋</h2>
+    <h2>Welcome Back </h2>
     <h2>TO</h2>
-    <h1>DELIGHT SHOP🛍</h1>
+    <h1>Delight Seller</h1>
   </div>
 
   <div class="logo">
@@ -32,7 +32,7 @@
     <form id="loginForm">
       <input type="number" id="phone" required placeholder="Enter your phone number" minlength="11" maxlength="11"><br>
 
-      <!-- 👁️ Eye Toggle Password -->
+      <!-- Eye Toggle Password -->
       <div class="password-wrapper">
         <input type="password" id="pass" required placeholder="Enter your password">
         <span class="toggle-password" onclick="togglePassword()">
@@ -49,7 +49,7 @@
     <p style="margin-top:12px; font-size:13px; text-align:center;">
       Don't have an account?
       <a href="signup.html" style="color:#ef6c00; text-decoration:none; font-weight:bold;">
-        ✍️ Sign Up
+        Sign Up
       </a>
     </p>
   </div>
@@ -135,12 +135,12 @@
       const pass = document.getElementById("pass").value.trim();
 
       if (phone.length !== 11) {
-        showToast("⚠️ Phone number must be 11 digits", "warning");
+        showToast("Phone number must be 11 digits", "warning");
         return;
       }
 
       if (pass.length < 6) {
-        showToast("⚠️ Password must be at least 6 characters", "warning");
+        showToast("Password must be at least 6 characters", "warning");
         return;
       }
 
@@ -175,7 +175,7 @@
 
           console.log("Saved to localStorage:", sellerData);
 
-          // ✅ Step 2: Check if seller exists in database
+          // Step 2: Check if seller exists in database
           try {
             const checkRes = await fetch(baseUrl + "/seller/" + data.user.phone);
             const checkData = await checkRes.json();
@@ -201,19 +201,19 @@
             console.log("Seller check/create error:", e);
           }
 
-          showToast("✅ Login successful! Redirecting...", "success", 2000);
+          showToast("Login successful! Redirecting...", "success", 2000);
 
           setTimeout(() => {
             window.location.href = "SP.Name.html";
           }, 1500);
         } else {
           setLoading(false);
-          showToast(data.message || "❌ Invalid credentials. Try again.", "error");
+          showToast(data.message || "Invalid credentials. Try again.", "error");
         }
       } catch (err) {
         console.error(err);
         setLoading(false);
-        showToast("⚠️ No internet Connection. Please try again.", "error");
+        showToast("No internet Connection. Please try again.", "error");
       }
     });
   </script>

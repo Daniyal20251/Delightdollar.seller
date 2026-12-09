@@ -7,10 +7,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="DPK Seller">
+<meta name="apple-mobile-web-app-title" content="Delight Seller">
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/icon-192.png">
-<title>Delight.pk - Seller Ads</title>
+<title>Ads - Delight Seller</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
 :root {
@@ -537,7 +537,7 @@ h2 {
 <!-- LOCKED VIEW (Free Users) -->
 <div id="lockedView" style="display:none;">
   <div style="text-align:center; margin: 20px 0;">
-    <h2>📰 Seller Ads</h2>
+    <h2>Seller Ads</h2>
     <p style="color: var(--text-secondary); font-size: 13px;">Premium Feature</p>
   </div>
 
@@ -562,10 +562,10 @@ h2 {
 <div id="unlockedView" style="display:none;">
   <div class="premium-header">
     <i class="fas fa-crown"></i>
-    <p>⭐ Premium Seller - Ads Unlocked</p>
+    <p>Premium Seller - Ads Unlocked</p>
   </div>
 
-  <h2 id="adsTitle">📰 Manage Your Ads</h2>
+  <h2 id="adsTitle">Manage Your Ads</h2>
   <p style="text-align:center;color:#888;font-size:13px;margin-bottom:20px;">Click on any slot to add or edit your ad</p>
 
   <div id="adSlotsContainer"></div>
@@ -574,7 +574,7 @@ h2 {
 <!-- ADD/EDIT MODAL -->
 <div class="modal-overlay" id="adModal">
   <div class="modal-box">
-    <h3 id="adModalTitle">🖼️ Add Ad</h3>
+    <h3 id="adModalTitle">Add Ad</h3>
     <input type="text" id="adNameInput" placeholder="Ad Name" readonly>
     <label class="field-label" for="adImageInput" id="adImageLabel">Banner image</label>
     <input type="file" id="adImageInput" accept="image/*">
@@ -598,7 +598,7 @@ let currentSlotIndex = null;
 let selectedFile = null;
 let currentPlan = null;
 let sellerName = "";
-let slotAds = [];   // har slot ka maujooda ad (ya null)
+let slotAds = [];   // current ad of each slot (or null)
 
 // ===== GENERATE AD NAMES FROM STORE NAME =====
 function generateAdNames(storeName) {
@@ -635,8 +635,8 @@ async function checkPlanAccess() {
     const data = await res.json();
     sellerName = data.name || seller.name || "My Store";
     AD_NAMES = generateAdNames(sellerName);
-    document.getElementById('adsTitle').innerHTML = `📰 ${sellerName} - Manage Ads`;
-    document.title = `${sellerName} - Ads | Delight.pk`;
+    document.getElementById('adsTitle').innerHTML = `${sellerName} - Manage Ads`;
+    document.title = `${sellerName} - Ads | Delight Seller`;
   } catch(err) {
     console.error("Failed to fetch seller name:", err);
     sellerName = seller.name || "My Store";
@@ -666,14 +666,14 @@ async function checkPlanAccess() {
     }
   }
 
-  console.log("📋 Current plan:", currentPlan);
+  console.log("Current plan:", currentPlan);
 
   // Check if expired
   if(isPaidPlan(currentPlan.plan) && currentPlan.expiresAt) {
     if(new Date() > new Date(currentPlan.expiresAt)) {
       currentPlan = { plan: 'free', adsUnlocked: false };
       localStorage.setItem(`sellerPlan_${seller.phone}`, JSON.stringify(currentPlan));
-      showToast("⚠️ Premium Expired", "Your plan has expired. Please renew.", true);
+      showToast("Premium Expired", "Your plan has expired. Please renew.", true);
     }
   }
 
@@ -681,7 +681,7 @@ async function checkPlanAccess() {
   const hasPaidPlan = isPaidPlan(currentPlan.plan);
   const adsEnabled = hasPaidPlan && currentPlan.adsUnlocked !== false;
 
-  console.log("🔓 Ads enabled:", adsEnabled, "| Plan:", currentPlan.plan, "| adsUnlocked:", currentPlan.adsUnlocked);
+  console.log("Ads enabled:", adsEnabled, "| Plan:", currentPlan.plan, "| adsUnlocked:", currentPlan.adsUnlocked);
 
   // Show appropriate view
   if(adsEnabled) {
@@ -721,7 +721,7 @@ async function loadAds() {
   try {
     const res = await fetch(`${apiBase}/admin/ads`);
     const ads = await res.json();
-    console.log("📢 All ads from API:", ads);
+    console.log("All ads from API:", ads);
 
     const container = document.getElementById("adSlotsContainer");
     container.innerHTML = "";
@@ -823,7 +823,7 @@ function openModal(index) {
   document.getElementById("adNameInput").value = AD_NAMES[index];
   document.getElementById("adImageInput").value = "";
   document.getElementById("adLinkInput").value = ad && ad.link ? ad.link : "";
-  document.getElementById("adModalTitle").textContent = ad ? "✏️ Edit Ad" : "🖼️ Add Ad";
+  document.getElementById("adModalTitle").textContent = ad ? "Edit Ad" : "Add Ad";
   document.getElementById("adImageLabel").textContent = ad ? "Change image (optional)" : "Banner image";
   if (ad && ad.image) {
     preview.src = ad.image;
@@ -863,11 +863,11 @@ async function saveAd() {
   const rawLink = document.getElementById("adLinkInput").value;
   const link = normalizeLink(rawLink);
   if (link === null) {
-    showToast("❌ Invalid link", "Poora address likhein, jaise https://example.com", true);
+    showToast("Invalid link", "Enter the full address, for example https://example.com", true);
     return;
   }
 
-  // Naye slot ke liye image zaroori hai, edit mein optional
+  // A new slot needs an image; it is optional when editing
   if (!existing && !selectedFile) {
     showToast("Please select an image", "", true);
     return;
@@ -885,7 +885,7 @@ async function saveAd() {
   try {
     let res;
     if (existing) {
-      // Maujooda ad update (duplicate nahi banta)
+      // Update the existing ad (no duplicate is created)
       res = await fetch(`${apiBase}/admin/update-ad/${existing.id}`, { method: "PUT", body: formData });
     } else {
       formData.append("title", AD_NAMES[currentSlotIndex]);
@@ -894,15 +894,15 @@ async function saveAd() {
     const data = await res.json();
 
     if (data.success) {
-      showToast("✅ Ad Saved", `${AD_NAMES[currentSlotIndex]} ${existing ? "updated" : "uploaded"} successfully`);
+      showToast("Ad Saved", `${AD_NAMES[currentSlotIndex]} ${existing ? "updated" : "uploaded"} successfully`);
       closeModal();
       loadAds();
     } else {
-      showToast("❌ Failed", data.message || "Failed to save ad", true);
+      showToast("Failed", data.message || "Failed to save ad", true);
     }
   } catch (err) {
     console.error(err);
-    showToast("❌ Error", "Network error. Please try again.", true);
+    showToast("Error", "Network error. Please try again.", true);
   } finally {
     saveBtn.disabled = false;
     saveBtn.innerHTML = originalText;
@@ -918,14 +918,14 @@ async function deleteAd(id, slotIndex) {
     const data = await res.json();
 
     if(data.success){
-      showToast("✅ Deleted", `${AD_NAMES[slotIndex]} removed`);
+      showToast("Deleted", `${AD_NAMES[slotIndex]} removed`);
       loadAds();
     } else {
-      showToast("❌ Failed", data.message || "Failed to delete", true);
+      showToast("Failed", data.message || "Failed to delete", true);
     }
   } catch(err){
     console.error(err);
-    showToast("❌ Error", "Network error", true);
+    showToast("Error", "Network error", true);
   }
 }
 
